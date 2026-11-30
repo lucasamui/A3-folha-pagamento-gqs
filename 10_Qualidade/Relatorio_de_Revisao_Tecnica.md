@@ -3,7 +3,7 @@
 | Item | Informação |
 |---|---|
 | Projeto | Sistema de Folha de Pagamento |
-| Data | (preencher) |
+| Data | 30/11/2026 |
 | Participantes | Lucas Veras Amui e Peterson Luis Taborda Garcia |
 | Base da revisão | Código-fonte da A3 conferido contra a ERS, o Documento de Arquitetura, os diagramas da A1, o Plano de Testes, os Casos de Teste e o PGQ |
 
@@ -11,14 +11,14 @@
 
 | Nº | Item | Situação | Observação |
 |---|---|---|---|
-| 1 | O código compila e todos os testes passam. | Parcial | O código compila e os testes unitários (sem banco) passaram. Os testes com banco e o menu rodam no GitHub Actions: anexar o resultado. |
+| 1 | O código compila e todos os testes passam. | Atendido | No GitHub Actions os 95 testes passaram, com 86,7% de cobertura. Relatórios em `04_Testes/Relatorios_Execucao`. |
 | 2 | Segue o padrão de nomes e formatação da seção 2. | Atendido | Javadoc em todas as classes e métodos públicos, números fixos em constantes, atributos `private`, 4 espaços. |
 | 3 | Todas as entradas são validadas (RN002 a RN007, RN009, RN011 e RN012). | Atendido | Testes CT005 a CT012, CT030 e CT031. |
-| 4 | O programa não trava quando recebe um valor inválido. | Parcial | O menu trata as entradas inválidas e continua. A evidência final (CT013 e CT031 no sistema) depende da execução. |
+| 4 | O programa não trava quando recebe um valor inválido. | Atendido | CT013 e CT031 executados pelo menu, com prints em `04_Testes/Evidencias`. |
 | 5 | Os cálculos batem com as fórmulas da ERS. | Atendido | Testes CT014 a CT018. |
 | 6 | Toda alteração nova tem teste. | Atendido | Testes por classe e por caso de teste (CT001 a CT031). |
 | 7 | Não tem código repetido nem código comentado sem uso. | Atendido | Sem código comentado. As leituras do menu têm uma pequena repetição entre as versões obrigatória e opcional. |
-| 8 | As mensagens mostradas ao usuário estão corretas e sem erro de digitação. | Atendido | Mensagens padronizadas e acentuadas. Conferir nos prints. |
+| 8 | As mensagens mostradas ao usuário estão corretas e sem erro de digitação. | Atendido | Mensagens padronizadas e acentuadas, conferidas nos prints. |
 
 ## 2. Não conformidades e problemas encontrados
 
@@ -36,7 +36,7 @@
 | NC10 | Repositório | O README ensinava a executar com `javac *.java`. | README atualizado para Maven. |
 | NC11 | ERS | Matriz de rastreabilidade com todos os status em "Pendente". | **Atualizar para OK** depois da execução dos testes. |
 | NC12 | Análise | O diagrama de casos de uso não tinha a tabela do Anexo I. | Criado `02_Analise/Casos_de_Uso.md`. |
-| NC13 | Processo (PGQ, seção 3) | O PGQ exige branches, pull requests revisados e commits no padrão `feat:`, `fix:`, `test:`. A `main` tem 1 commit. | Enviar a A3 por branch e pull request, com commits no padrão, dos dois integrantes. |
+| NC13 | Processo (PGQ, seção 3) | O PGQ exige branches, pull requests revisados e commits no padrão `feat:`, `fix:`, `test:`. A `main` tem 1 commit. | A A3 foi enviada em commits no padrão (`feat:`, `ci:`, `docs:`, `test:`, `build:`), mas direto na `main`, sem branch e pull request. Fica como melhoria para as próximas versões. |
 
 ## 3. Correções realizadas
 
