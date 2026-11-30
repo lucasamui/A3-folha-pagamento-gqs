@@ -1,0 +1,55 @@
+# Roda os testes e gera o executável no GitHub, sem precisar de Maven no computador.
+# Resultado: aba "Actions" do repositório (resumo com a cobertura + arquivos para baixar).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Testes e cobertura
+        working-directory: 05_Codigo_Fonte
+        run: mvn -B test
+
+      - name: Gerar o executável
+        working-directory: 05_Codigo_Fonte
+        run: mvn -B -DskipTests package
+
+      - name: Resumo da cobertura
+        if: always()
+        working-directory: 05_Codigo_Fonte
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import csv, glob
+          arquivos = glob.glob('target/site/jacoco/jacoco.csv')
+          if not arquivos:
+              print('Relatório de cobertura não encontrado.')
+          else:
+              linhas = list(csv.DictReader(open(arquivos[0], encoding='utf-8')))
+              cobertas = sum(int(l['LINE_COVERED']) for l in linhas)
+              perdidas = sum(int(l['LINE_MISSED']) for l in linhas)
+              total = cobertas + perdidas
+              print('## Cobertura de testes (linhas)')
+              print(f'**{100 * cobertas / total:.1f}%** ({cobertas} de {total} linhas) - meta do PGQ: 80%')
+          PY
+
+      - name: Guardar relatórios e o .jar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-e-executavel
+          path: |
+            05_Codigo_Fonte/target/surefire-reports
+            05_Codigo_Fonte/target/site/jacoco
+            05_Codigo_Fonte/target/folha-pagamento.jar
