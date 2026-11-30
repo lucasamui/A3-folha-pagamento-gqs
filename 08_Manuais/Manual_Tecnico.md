@@ -1,4 +1,4 @@
-# Manual Técnico — Sistema de Folha de Pagamento
+# Manual Técnico - Sistema de Folha de Pagamento
 
 ## 1. Arquitetura
 

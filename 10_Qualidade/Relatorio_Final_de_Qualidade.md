@@ -45,9 +45,9 @@ As três metas do PGQ foram atingidas: cobertura acima de 80%, nenhum defeito cr
 | RN010 | Arredondamento em duas casas | UC03, UC04 | Colaborador | CT018 | OK |
 | RN011 | Matrícula inteira maior que zero | UC01 | Colaborador | CT013, CT030 | OK |
 | RN012 | Quantidade inteira | UC01, UC05 | ColaboradorProducao | CT031 | OK |
-| RNF001 | Interface simples pelo menu | — | Interface do sistema (Menu) | CT029 | OK |
+| RNF001 | Interface simples pelo menu | - | Interface do sistema (Menu) | CT029 | OK |
 | RNF002 | Validação das entradas | UC01, UC05 | Colaborador | CT013 | OK |
-| RNF003 | Dados salvos no banco | — | ColaboradorRepositorio | CT027 | OK |
+| RNF003 | Dados salvos no banco | - | ColaboradorRepositorio | CT027 | OK |
 | RNF004 | Novo tipo sem alterar os cálculos | UC03 | Colaborador | CT028 | OK |
 
 ## 3. Resultado dos testes

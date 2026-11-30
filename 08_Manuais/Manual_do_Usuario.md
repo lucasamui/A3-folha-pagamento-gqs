@@ -1,4 +1,4 @@
-# Manual do Usuário — Sistema de Folha de Pagamento
+# Manual do Usuário - Sistema de Folha de Pagamento
 
 ## 1. Introdução
 
