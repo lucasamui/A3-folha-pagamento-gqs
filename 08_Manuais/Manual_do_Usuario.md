@@ -46,7 +46,7 @@ Ao abrir, o sistema mostra o menu principal. Digite o número da opção e press
 0 - Sair
 ```
 
-**[inserir print do menu principal]**
+![Menu principal](../04_Testes/Evidencias/01_CT024_folha_vazia.png)
 
 ### Regras para digitar os valores
 
@@ -70,7 +70,7 @@ Se algum valor for inválido, o sistema mostra uma mensagem explicando o problem
 
 Se a matrícula já existir, o sistema avisa **"Matrícula já cadastrada"** logo depois que ela é digitada e não pede os outros dados.
 
-**[inserir print do cadastro]**
+![Cadastro de um colaborador do tipo Comissionado](../04_Testes/Evidencias/03_CT002_cadastro_comissionado.png)
 
 ### 4.2 Consultar colaboradores (opção 2)
 
@@ -79,7 +79,7 @@ Se a matrícula já existir, o sistema avisa **"Matrícula já cadastrada"** log
 
 A consulta mostra matrícula, nome, tipo, salário base, os dados do tipo (vendas e comissão, ou quantidade e valor por unidade) e o salário final calculado. Sem nenhum colaborador, o sistema avisa **"Não há colaboradores cadastrados."**
 
-**[inserir print da consulta]**
+![Consulta de todos os colaboradores](../04_Testes/Evidencias/05_CT020_consulta.png)
 
 ### 4.3 Alterar colaborador (opção 3)
 
@@ -111,7 +111,7 @@ Matrícula  Nome                      Tipo             Salário base      Adicio
 TOTAL GERAL: R$ 7.675,00
 ```
 
-**[inserir print da folha]**
+![Folha de pagamento](../04_Testes/Evidencias/06_CT023_CT025_folha.png)
 
 ### 5.2 Resumo da folha (opção 6)
 
@@ -128,7 +128,7 @@ TOTAL GERAL: R$ 7.675,00
 
 Os valores em dinheiro aparecem em reais, arredondados em duas casas decimais.
 
-**[inserir print do resumo]**
+![Resumo da folha](../04_Testes/Evidencias/07_CT026_resumo.png)
 
 ## 6. Solução de problemas
 
