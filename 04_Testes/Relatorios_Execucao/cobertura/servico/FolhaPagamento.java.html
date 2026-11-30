@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FolhaPagamento.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Folha de Pagamento</a> &gt; <a href="index.source.html" class="el_package">servico</a> &gt; <span class="el_source">FolhaPagamento.java</span></div><h1>FolhaPagamento.java</h1><pre class="source lang-java linenums">package servico;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import modelo.Colaborador;
+import modelo.Moeda;
+import repositorio.ColaboradorRepositorio;
+
+/**
+ * Folha de pagamento: busca os colaboradores no repositório e faz os cálculos (total geral, total
+ * por tipo e quantidade). Os métodos estáticos fazem as mesmas contas sobre uma lista, sem banco.
+ */
+public class FolhaPagamento {
+
+<span class="fc" id="L18">    private static final String[] TIPOS = {</span>
+        Colaborador.TIPO_PADRAO,
+        Colaborador.TIPO_COMISSIONADO,
+        Colaborador.TIPO_PRODUCAO
+    };
+
+    private static final String SEM_COLABORADORES = &quot;Não há colaboradores cadastrados.&quot;;
+
+    private final ColaboradorRepositorio repositorio;
+
+    /**
+     * Cria a folha.
+     * @param repositorio repositório de onde vêm os colaboradores
+     */
+<span class="fc" id="L32">    public FolhaPagamento(ColaboradorRepositorio repositorio) {</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (repositorio == null) {</span>
+<span class="fc" id="L34">            throw new IllegalArgumentException(&quot;O repositório é obrigatório.&quot;);</span>
+        }
+<span class="fc" id="L36">        this.repositorio = repositorio;</span>
+<span class="fc" id="L37">    }</span>
+
+    /**
+     * Busca todos os colaboradores para compor a folha (RF007).
+     * @return colaboradores ordenados por matrícula
+     */
+    public List&lt;Colaborador&gt; gerarFolha() {
+<span class="fc" id="L44">        return repositorio.listarTodos();</span>
+    }
+
+    /**
+     * Soma o salário final de todos os colaboradores cadastrados (RF008).
+     * @return total da folha
+     */
+    public double calcularTotal() {
+<span class="fc" id="L52">        return calcularTotal(gerarFolha());</span>
+    }
+
+    /**
+     * Soma o salário final por tipo de colaborador (RF010).
+     * @return mapa tipo -&gt; total, sempre com os três tipos
+     */
+    public Map&lt;String, Double&gt; calcularTotalPorTipo() {
+<span class="fc" id="L60">        return calcularTotalPorTipo(gerarFolha());</span>
+    }
+
+    /**
+     * Conta os colaboradores cadastrados (RF010).
+     * @return quantidade de colaboradores
+     */
+    public int contarColaboradores() {
+<span class="fc" id="L68">        return gerarFolha().size();</span>
+    }
+
+    /**
+     * Monta o texto da folha detalhada com os colaboradores cadastrados.
+     * @return texto pronto para exibir
+     */
+    public String formatarFolha() {
+<span class="fc" id="L76">        return formatarFolha(gerarFolha());</span>
+    }
+
+    /**
+     * Monta o texto do resumo com os colaboradores cadastrados.
+     * @return texto pronto para exibir
+     */
+    public String formatarResumo() {
+<span class="fc" id="L84">        return formatarResumo(gerarFolha());</span>
+    }
+
+    /**
+     * Soma o salário final dos colaboradores da lista.
+     * @param colaboradores lista de colaboradores
+     * @return total
+     */
+    public static double calcularTotal(List&lt;Colaborador&gt; colaboradores) {
+<span class="fc" id="L93">        double total = 0;</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        for (Colaborador c : colaboradores) {</span>
+<span class="fc" id="L95">            total += c.calcularSalario();</span>
+<span class="fc" id="L96">        }</span>
+<span class="fc" id="L97">        return total;</span>
+    }
+
+    /**
+     * Soma o salário final por tipo. Tipos novos entram no mapa sem alterar esta classe (RNF004).
+     * @param colaboradores lista de colaboradores
+     * @return mapa tipo -&gt; total, com os três tipos conhecidos primeiro
+     */
+    public static Map&lt;String, Double&gt; calcularTotalPorTipo(List&lt;Colaborador&gt; colaboradores) {
+<span class="fc" id="L106">        Map&lt;String, Double&gt; totais = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        for (String tipo : TIPOS) {</span>
+<span class="fc" id="L108">            totais.put(tipo, 0.0);</span>
+        }
+<span class="fc bfc" id="L110" title="All 2 branches covered.">        for (Colaborador c : colaboradores) {</span>
+<span class="fc" id="L111">            totais.put(c.getTipo(), totais.getOrDefault(c.getTipo(), 0.0) + c.calcularSalario());</span>
+<span class="fc" id="L112">        }</span>
+<span class="fc" id="L113">        return Collections.unmodifiableMap(totais);</span>
+    }
+
+    /**
+     * Conta os colaboradores por tipo.
+     * @param colaboradores lista de colaboradores
+     * @return mapa tipo -&gt; quantidade, com os três tipos conhecidos primeiro
+     */
+    public static Map&lt;String, Integer&gt; contarPorTipo(List&lt;Colaborador&gt; colaboradores) {
+<span class="fc" id="L122">        Map&lt;String, Integer&gt; quantidades = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        for (String tipo : TIPOS) {</span>
+<span class="fc" id="L124">            quantidades.put(tipo, 0);</span>
+        }
+<span class="fc bfc" id="L126" title="All 2 branches covered.">        for (Colaborador c : colaboradores) {</span>
+<span class="fc" id="L127">            quantidades.put(c.getTipo(), quantidades.getOrDefault(c.getTipo(), 0) + 1);</span>
+<span class="fc" id="L128">        }</span>
+<span class="fc" id="L129">        return Collections.unmodifiableMap(quantidades);</span>
+    }
+
+    /**
+     * Monta o texto da folha detalhada: uma linha por colaborador e o total geral.
+     * @param colaboradores lista de colaboradores
+     * @return texto pronto para exibir
+     */
+    public static String formatarFolha(List&lt;Colaborador&gt; colaboradores) {
+<span class="fc" id="L138">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L139">        sb.append(&quot;===== FOLHA DE PAGAMENTO =====&quot;).append(System.lineSeparator());</span>
+
+<span class="fc bfc" id="L141" title="All 2 branches covered.">        if (colaboradores.isEmpty()) {</span>
+<span class="fc" id="L142">            sb.append(SEM_COLABORADORES).append(System.lineSeparator());</span>
+<span class="fc" id="L143">            return sb.toString();</span>
+        }
+
+<span class="fc" id="L146">        sb.append(String.format(&quot;%-10s %-25s %-13s %15s %15s %15s%n&quot;,</span>
+                &quot;Matrícula&quot;, &quot;Nome&quot;, &quot;Tipo&quot;, &quot;Salário base&quot;, &quot;Adicionais&quot;, &quot;Salário final&quot;));
+
+<span class="fc bfc" id="L149" title="All 2 branches covered.">        for (Colaborador c : colaboradores) {</span>
+<span class="fc" id="L150">            sb.append(String.format(&quot;%-10d %-25s %-13s %15s %15s %15s%n&quot;,</span>
+<span class="fc" id="L151">                    c.getMatricula(),</span>
+<span class="fc" id="L152">                    c.getNome(),</span>
+<span class="fc" id="L153">                    c.getTipo(),</span>
+<span class="fc" id="L154">                    Moeda.formatar(c.getSalarioBase()),</span>
+<span class="fc" id="L155">                    Moeda.formatar(c.getAdicional()),</span>
+<span class="fc" id="L156">                    Moeda.formatar(c.calcularSalario())));</span>
+<span class="fc" id="L157">        }</span>
+
+<span class="fc" id="L159">        sb.append(&quot;TOTAL GERAL: &quot;).append(Moeda.formatar(calcularTotal(colaboradores)))</span>
+<span class="fc" id="L160">                .append(System.lineSeparator());</span>
+<span class="fc" id="L161">        return sb.toString();</span>
+    }
+
+    /**
+     * Monta o texto do resumo: quantidade, total por tipo e total geral.
+     * @param colaboradores lista de colaboradores
+     * @return texto pronto para exibir
+     */
+    public static String formatarResumo(List&lt;Colaborador&gt; colaboradores) {
+<span class="fc" id="L170">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L171">        sb.append(&quot;===== RESUMO DA FOLHA =====&quot;).append(System.lineSeparator());</span>
+
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        if (colaboradores.isEmpty()) {</span>
+<span class="fc" id="L174">            sb.append(SEM_COLABORADORES).append(System.lineSeparator());</span>
+<span class="fc" id="L175">            return sb.toString();</span>
+        }
+
+<span class="fc" id="L178">        sb.append(&quot;Colaboradores: &quot;).append(colaboradores.size()).append(System.lineSeparator());</span>
+
+<span class="fc" id="L180">        Map&lt;String, Double&gt; totais = calcularTotalPorTipo(colaboradores);</span>
+<span class="fc" id="L181">        Map&lt;String, Integer&gt; quantidades = contarPorTipo(colaboradores);</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">        for (String tipo : totais.keySet()) {</span>
+<span class="fc" id="L183">            sb.append(tipo).append(&quot;: &quot;)</span>
+<span class="fc" id="L184">                    .append(quantidades.get(tipo)).append(&quot; colaborador(es) - &quot;)</span>
+<span class="fc" id="L185">                    .append(Moeda.formatar(totais.get(tipo)))</span>
+<span class="fc" id="L186">                    .append(System.lineSeparator());</span>
+<span class="fc" id="L187">        }</span>
+
+<span class="fc" id="L189">        sb.append(&quot;TOTAL GERAL: &quot;).append(Moeda.formatar(calcularTotal(colaboradores)))</span>
+<span class="fc" id="L190">                .append(System.lineSeparator());</span>
+<span class="fc" id="L191">        return sb.toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

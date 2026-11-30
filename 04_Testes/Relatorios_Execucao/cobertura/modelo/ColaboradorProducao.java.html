@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ColaboradorProducao.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Folha de Pagamento</a> &gt; <a href="index.source.html" class="el_package">modelo</a> &gt; <span class="el_source">ColaboradorProducao.java</span></div><h1>ColaboradorProducao.java</h1><pre class="source lang-java linenums">package modelo;
+
+/**
+ * Colaborador que recebe salário base mais produtividade (quantidade x valor por unidade).
+ */
+public class ColaboradorProducao extends Colaborador {
+
+    private int quantidadeProduzida;
+    private double valorPorUnidade;
+
+    /**
+     * Cria um colaborador de produção (RN006, RN007, RN012).
+     * @param matricula matrícula
+     * @param nome nome
+     * @param salarioBase salário base
+     * @param quantidadeProduzida quantidade inteira, não negativa
+     * @param valorPorUnidade valor pago por unidade, não negativo
+     */
+    public ColaboradorProducao(
+            int matricula,
+            String nome,
+            double salarioBase,
+            int quantidadeProduzida,
+            double valorPorUnidade) {
+
+<span class="fc" id="L26">        super(matricula, nome, salarioBase);</span>
+
+<span class="fc" id="L28">        this.quantidadeProduzida = validarQuantidade(quantidadeProduzida);</span>
+<span class="fc" id="L29">        this.valorPorUnidade = validarNaoNegativo(</span>
+                valorPorUnidade, &quot;Valor por unidade não pode ser negativo.&quot;);
+<span class="fc" id="L31">    }</span>
+
+    /**
+     * Calcula base + quantidade x valor por unidade.
+     * @return salário final
+     */
+    @Override
+    public double calcularSalario() {
+<span class="fc" id="L39">        double produtividade = quantidadeProduzida * valorPorUnidade;</span>
+<span class="fc" id="L40">        return getSalarioBase() + produtividade;</span>
+    }
+
+    /**
+     * Retorna a quantidade produzida.
+     * @return quantidade
+     */
+    public int getQuantidadeProduzida() {
+<span class="fc" id="L48">        return quantidadeProduzida;</span>
+    }
+
+    /**
+     * Altera a quantidade produzida.
+     * @param quantidadeProduzida nova quantidade, inteira e não negativa
+     */
+    public void setQuantidadeProduzida(int quantidadeProduzida) {
+<span class="fc" id="L56">        this.quantidadeProduzida = validarQuantidade(quantidadeProduzida);</span>
+<span class="fc" id="L57">    }</span>
+
+    /**
+     * Retorna o valor pago por unidade.
+     * @return valor por unidade
+     */
+    public double getValorPorUnidade() {
+<span class="fc" id="L64">        return valorPorUnidade;</span>
+    }
+
+    /**
+     * Altera o valor pago por unidade.
+     * @param valorPorUnidade novo valor, não negativo
+     */
+    public void setValorPorUnidade(double valorPorUnidade) {
+<span class="fc" id="L72">        this.valorPorUnidade = validarNaoNegativo(</span>
+                valorPorUnidade, &quot;Valor por unidade não pode ser negativo.&quot;);
+<span class="fc" id="L74">    }</span>
+
+    private static int validarQuantidade(int quantidade) {
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        if (quantidade &lt; 0) {</span>
+<span class="fc" id="L78">            throw new IllegalArgumentException(</span>
+                    &quot;Quantidade produzida não pode ser negativa.&quot;);
+        }
+<span class="fc" id="L81">        return quantidade;</span>
+    }
+
+    @Override
+    protected String getDetalhes() {
+<span class="fc" id="L86">        return &quot; | Quantidade: &quot; + quantidadeProduzida</span>
+<span class="fc" id="L87">                + &quot; | Valor por unidade: &quot; + Moeda.formatar(valorPorUnidade);</span>
+    }
+
+    /**
+     * Retorna o tipo Produção.
+     * @return &quot;Produção&quot;
+     */
+    @Override
+    public String getTipo() {
+<span class="fc" id="L96">        return TIPO_PRODUCAO;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

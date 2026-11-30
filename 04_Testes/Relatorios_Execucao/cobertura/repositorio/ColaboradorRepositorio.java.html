@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ColaboradorRepositorio.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Folha de Pagamento</a> &gt; <a href="index.source.html" class="el_package">repositorio</a> &gt; <span class="el_source">ColaboradorRepositorio.java</span></div><h1>ColaboradorRepositorio.java</h1><pre class="source lang-java linenums">package repositorio;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
+
+import modelo.Colaborador;
+import modelo.ColaboradorComissionado;
+import modelo.ColaboradorPadrao;
+import modelo.ColaboradorProducao;
+
+/**
+ * Persistência dos colaboradores por JDBC em uma tabela única do SQLite (a coluna &quot;tipo&quot; guarda
+ * PADRAO, COMISSIONADO ou PRODUCAO). Mantém uma conexão aberta até close().
+ */
+public class ColaboradorRepositorio implements AutoCloseable {
+
+    /** Script da pasta 06_Banco_Dados, empacotado junto com o sistema. */
+    private static final String SCRIPT_CRIAR_TABELA = &quot;/01_criar_tabela.sql&quot;;
+
+    private static final String CODIGO_PADRAO = &quot;PADRAO&quot;;
+    private static final String CODIGO_COMISSIONADO = &quot;COMISSIONADO&quot;;
+    private static final String CODIGO_PRODUCAO = &quot;PRODUCAO&quot;;
+
+    private static final String SQL_INSERIR
+            = &quot;INSERT INTO colaborador (matricula, nome, tipo, salario_base,&quot;
+            + &quot; valor_vendas, percentual_comissao, quantidade_produzida, valor_por_unidade)&quot;
+            + &quot; VALUES (?, ?, ?, ?, ?, ?, ?, ?)&quot;;
+
+    private static final String SQL_ALTERAR
+            = &quot;UPDATE colaborador SET nome = ?, tipo = ?, salario_base = ?,&quot;
+            + &quot; valor_vendas = ?, percentual_comissao = ?, quantidade_produzida = ?,&quot;
+            + &quot; valor_por_unidade = ? WHERE matricula = ?&quot;;
+
+    private static final String SQL_BUSCAR
+            = &quot;SELECT * FROM colaborador WHERE matricula = ?&quot;;
+
+    private static final String SQL_EXISTE
+            = &quot;SELECT 1 FROM colaborador WHERE matricula = ?&quot;;
+
+    private static final String SQL_EXCLUIR
+            = &quot;DELETE FROM colaborador WHERE matricula = ?&quot;;
+
+    private static final String SQL_LISTAR
+            = &quot;SELECT * FROM colaborador ORDER BY matricula&quot;;
+
+    private final Connection conexao;
+
+    /**
+     * Abre o banco indicado e cria a tabela, com o script de 06_Banco_Dados, se ela não existir.
+     * @param urlJdbc endereço do banco (ex.: &quot;jdbc:sqlite:folha_pagamento.db&quot;)
+     * @throws RepositorioException se não for possível abrir o banco ou criar a tabela
+     */
+<span class="fc" id="L63">    public ColaboradorRepositorio(String urlJdbc) {</span>
+        Connection nova;
+        try {
+<span class="fc" id="L66">            nova = DriverManager.getConnection(urlJdbc);</span>
+<span class="fc" id="L67">        } catch (SQLException e) {</span>
+<span class="fc" id="L68">            throw new RepositorioException(&quot;Não foi possível abrir o banco de dados.&quot;, e);</span>
+<span class="fc" id="L69">        }</span>
+
+        try {
+<span class="fc" id="L72">            criarTabela(nova);</span>
+<span class="nc" id="L73">        } catch (SQLException e) {</span>
+<span class="nc" id="L74">            fecharSemErro(nova);</span>
+<span class="nc" id="L75">            throw new RepositorioException(&quot;Não foi possível criar a tabela de colaboradores.&quot;, e);</span>
+<span class="nc" id="L76">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L77">            fecharSemErro(nova);</span>
+<span class="nc" id="L78">            throw e;</span>
+<span class="fc" id="L79">        }</span>
+<span class="fc" id="L80">        this.conexao = nova;</span>
+<span class="fc" id="L81">    }</span>
+
+    private static void criarTabela(Connection conexao) throws SQLException {
+<span class="fc" id="L84">        String sql = lerScript();</span>
+<span class="fc" id="L85">        try (Statement st = conexao.createStatement()) {</span>
+<span class="fc" id="L86">            st.execute(sql);</span>
+        }
+<span class="fc" id="L88">    }</span>
+
+    private static String lerScript() {
+<span class="fc" id="L91">        try (InputStream in = ColaboradorRepositorio.class.getResourceAsStream(SCRIPT_CRIAR_TABELA)) {</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">            if (in == null) {</span>
+<span class="nc" id="L93">                throw new RepositorioException(</span>
+                        &quot;Script do banco não encontrado: &quot; + SCRIPT_CRIAR_TABELA);
+            }
+<span class="fc" id="L96">            return new String(in.readAllBytes(), StandardCharsets.UTF_8);</span>
+<span class="nc" id="L97">        } catch (IOException e) {</span>
+<span class="nc" id="L98">            throw new RepositorioException(&quot;Não foi possível ler o script do banco.&quot;, e);</span>
+        }
+    }
+
+    private static void fecharSemErro(Connection conexao) {
+        try {
+<span class="nc" id="L104">            conexao.close();</span>
+<span class="nc" id="L105">        } catch (SQLException e) {</span>
+            // a falha original é a que importa; nada a fazer aqui
+<span class="nc" id="L107">        }</span>
+<span class="nc" id="L108">    }</span>
+
+    /**
+     * Grava um colaborador novo.
+     * @param colaborador colaborador a gravar
+     * @throws IllegalArgumentException se a matrícula já estiver cadastrada (RN001) ou se o tipo
+     *         ainda não for gravado pelo repositório
+     */
+    public void salvar(Colaborador colaborador) {
+<span class="fc bfc" id="L117" title="All 2 branches covered.">        if (existeMatricula(colaborador.getMatricula())) {</span>
+<span class="fc" id="L118">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L119">                    &quot;Matrícula já cadastrada: &quot; + colaborador.getMatricula() + &quot;.&quot;);</span>
+        }
+<span class="fc" id="L121">        String codigo = codigoDoTipo(colaborador);</span>
+<span class="fc" id="L122">        try (PreparedStatement ps = conexao.prepareStatement(SQL_INSERIR)) {</span>
+<span class="fc" id="L123">            ps.setInt(1, colaborador.getMatricula());</span>
+<span class="fc" id="L124">            preencherDados(ps, colaborador, codigo, 2);</span>
+<span class="fc" id="L125">            ps.executeUpdate();</span>
+<span class="nc" id="L126">        } catch (SQLException e) {</span>
+<span class="nc" id="L127">            throw new RepositorioException(&quot;Erro ao salvar colaborador.&quot;, e);</span>
+<span class="fc" id="L128">        }</span>
+<span class="fc" id="L129">    }</span>
+
+    /**
+     * Altera os dados de um colaborador já gravado.
+     * @param colaborador colaborador com os novos valores
+     * @throws IllegalArgumentException se a matrícula não existir
+     */
+    public void alterar(Colaborador colaborador) {
+<span class="fc" id="L137">        String codigo = codigoDoTipo(colaborador);</span>
+<span class="fc" id="L138">        try (PreparedStatement ps = conexao.prepareStatement(SQL_ALTERAR)) {</span>
+<span class="fc" id="L139">            preencherDados(ps, colaborador, codigo, 1);</span>
+<span class="fc" id="L140">            ps.setInt(8, colaborador.getMatricula());</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">            if (ps.executeUpdate() == 0) {</span>
+<span class="fc" id="L142">                throw new IllegalArgumentException(</span>
+<span class="fc" id="L143">                        &quot;Colaborador não encontrado: matrícula &quot; + colaborador.getMatricula() + &quot;.&quot;);</span>
+            }
+<span class="nc" id="L145">        } catch (SQLException e) {</span>
+<span class="nc" id="L146">            throw new RepositorioException(&quot;Erro ao alterar colaborador.&quot;, e);</span>
+<span class="fc" id="L147">        }</span>
+<span class="fc" id="L148">    }</span>
+
+    /**
+     * Exclui um colaborador.
+     * @param matricula matrícula do colaborador
+     * @throws IllegalArgumentException se a matrícula não existir
+     */
+    public void excluir(int matricula) {
+<span class="fc" id="L156">        try (PreparedStatement ps = conexao.prepareStatement(SQL_EXCLUIR)) {</span>
+<span class="fc" id="L157">            ps.setInt(1, matricula);</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">            if (ps.executeUpdate() == 0) {</span>
+<span class="fc" id="L159">                throw new IllegalArgumentException(</span>
+                        &quot;Colaborador não encontrado: matrícula &quot; + matricula + &quot;.&quot;);
+            }
+<span class="nc" id="L162">        } catch (SQLException e) {</span>
+<span class="nc" id="L163">            throw new RepositorioException(&quot;Erro ao excluir colaborador.&quot;, e);</span>
+<span class="fc" id="L164">        }</span>
+<span class="fc" id="L165">    }</span>
+
+    /**
+     * Busca um colaborador pela matrícula.
+     * @param matricula matrícula procurada
+     * @return o colaborador, ou null se não existir
+     */
+    public Colaborador buscarPorMatricula(int matricula) {
+<span class="fc" id="L173">        try (PreparedStatement ps = conexao.prepareStatement(SQL_BUSCAR)) {</span>
+<span class="fc" id="L174">            ps.setInt(1, matricula);</span>
+<span class="fc" id="L175">            try (ResultSet rs = ps.executeQuery()) {</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">                return rs.next() ? mapear(rs) : null;</span>
+            }
+<span class="nc" id="L178">        } catch (SQLException e) {</span>
+<span class="nc" id="L179">            throw new RepositorioException(&quot;Erro ao buscar colaborador.&quot;, e);</span>
+        }
+    }
+
+    /**
+     * Lista todos os colaboradores gravados.
+     * @return colaboradores ordenados por matrícula (lista vazia se não houver nenhum)
+     */
+    public List&lt;Colaborador&gt; listarTodos() {
+<span class="fc" id="L188">        List&lt;Colaborador&gt; lista = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L189">        try (Statement st = conexao.createStatement();</span>
+<span class="fc" id="L190">                ResultSet rs = st.executeQuery(SQL_LISTAR)) {</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">            while (rs.next()) {</span>
+<span class="fc" id="L192">                lista.add(mapear(rs));</span>
+            }
+<span class="fc" id="L194">            return lista;</span>
+<span class="nc" id="L195">        } catch (SQLException e) {</span>
+<span class="nc" id="L196">            throw new RepositorioException(&quot;Erro ao listar colaboradores.&quot;, e);</span>
+        }
+    }
+
+    /**
+     * Informa se já existe um colaborador com a matrícula.
+     * @param matricula matrícula procurada
+     * @return true se a matrícula já estiver cadastrada
+     */
+    public boolean existeMatricula(int matricula) {
+<span class="fc" id="L206">        try (PreparedStatement ps = conexao.prepareStatement(SQL_EXISTE)) {</span>
+<span class="fc" id="L207">            ps.setInt(1, matricula);</span>
+<span class="fc" id="L208">            try (ResultSet rs = ps.executeQuery()) {</span>
+<span class="fc" id="L209">                return rs.next();</span>
+            }
+<span class="nc" id="L211">        } catch (SQLException e) {</span>
+<span class="nc" id="L212">            throw new RepositorioException(&quot;Erro ao consultar a matrícula.&quot;, e);</span>
+        }
+    }
+
+    /** Fecha a conexão com o banco. */
+    @Override
+    public void close() {
+        try {
+<span class="fc" id="L220">            conexao.close();</span>
+<span class="nc" id="L221">        } catch (SQLException e) {</span>
+<span class="nc" id="L222">            throw new RepositorioException(&quot;Erro ao fechar o banco de dados.&quot;, e);</span>
+<span class="fc" id="L223">        }</span>
+<span class="fc" id="L224">    }</span>
+
+    /** Código gravado na coluna &quot;tipo&quot;. Tipos novos precisam ser acrescentados aqui (ver Manual Técnico). */
+    private static String codigoDoTipo(Colaborador c) {
+<span class="fc bfc" id="L228" title="All 2 branches covered.">        if (c instanceof ColaboradorPadrao) {</span>
+<span class="fc" id="L229">            return CODIGO_PADRAO;</span>
+        }
+<span class="fc bfc" id="L231" title="All 2 branches covered.">        if (c instanceof ColaboradorComissionado) {</span>
+<span class="fc" id="L232">            return CODIGO_COMISSIONADO;</span>
+        }
+<span class="fc bfc" id="L234" title="All 2 branches covered.">        if (c instanceof ColaboradorProducao) {</span>
+<span class="fc" id="L235">            return CODIGO_PRODUCAO;</span>
+        }
+<span class="fc" id="L237">        throw new IllegalArgumentException(&quot;O banco ainda não guarda o tipo \&quot;&quot; + c.getTipo()</span>
+                + &quot;\&quot;. Acrescente o tipo em ColaboradorRepositorio.&quot;);
+    }
+
+    /** Preenche nome, tipo, salário base e campos específicos a partir do índice i. */
+    private void preencherDados(PreparedStatement ps, Colaborador c, String codigo, int i)
+            throws SQLException {
+<span class="fc" id="L244">        ps.setString(i, c.getNome());</span>
+<span class="fc" id="L245">        ps.setString(i + 1, codigo);</span>
+<span class="fc" id="L246">        ps.setDouble(i + 2, c.getSalarioBase());</span>
+
+<span class="fc bfc" id="L248" title="All 2 branches covered.">        if (c instanceof ColaboradorComissionado) {</span>
+<span class="fc" id="L249">            ColaboradorComissionado cc = (ColaboradorComissionado) c;</span>
+<span class="fc" id="L250">            ps.setDouble(i + 3, cc.getValorVendas());</span>
+<span class="fc" id="L251">            ps.setDouble(i + 4, cc.getPercentualComissao());</span>
+<span class="fc" id="L252">        } else {</span>
+<span class="fc" id="L253">            ps.setNull(i + 3, Types.REAL);</span>
+<span class="fc" id="L254">            ps.setNull(i + 4, Types.REAL);</span>
+        }
+
+<span class="fc bfc" id="L257" title="All 2 branches covered.">        if (c instanceof ColaboradorProducao) {</span>
+<span class="fc" id="L258">            ColaboradorProducao cp = (ColaboradorProducao) c;</span>
+<span class="fc" id="L259">            ps.setInt(i + 5, cp.getQuantidadeProduzida());</span>
+<span class="fc" id="L260">            ps.setDouble(i + 6, cp.getValorPorUnidade());</span>
+<span class="fc" id="L261">        } else {</span>
+<span class="fc" id="L262">            ps.setNull(i + 5, Types.INTEGER);</span>
+<span class="fc" id="L263">            ps.setNull(i + 6, Types.REAL);</span>
+        }
+<span class="fc" id="L265">    }</span>
+
+    private Colaborador mapear(ResultSet rs) throws SQLException {
+<span class="fc" id="L268">        int matricula = rs.getInt(&quot;matricula&quot;);</span>
+<span class="fc" id="L269">        String nome = rs.getString(&quot;nome&quot;);</span>
+<span class="fc" id="L270">        double base = rs.getDouble(&quot;salario_base&quot;);</span>
+<span class="fc" id="L271">        String codigo = rs.getString(&quot;tipo&quot;);</span>
+
+<span class="pc bpc" id="L273" title="1 of 4 branches missed.">        switch (codigo) {</span>
+            case CODIGO_PADRAO:
+<span class="fc" id="L275">                return new ColaboradorPadrao(matricula, nome, base);</span>
+            case CODIGO_COMISSIONADO:
+<span class="fc" id="L277">                return new ColaboradorComissionado(matricula, nome, base,</span>
+<span class="fc" id="L278">                        rs.getDouble(&quot;valor_vendas&quot;),</span>
+<span class="fc" id="L279">                        rs.getDouble(&quot;percentual_comissao&quot;));</span>
+            case CODIGO_PRODUCAO:
+<span class="fc" id="L281">                return new ColaboradorProducao(matricula, nome, base,</span>
+<span class="fc" id="L282">                        rs.getInt(&quot;quantidade_produzida&quot;),</span>
+<span class="fc" id="L283">                        rs.getDouble(&quot;valor_por_unidade&quot;));</span>
+            default:
+<span class="nc" id="L285">                throw new SQLException(&quot;Tipo de colaborador desconhecido no banco: &quot; + codigo);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

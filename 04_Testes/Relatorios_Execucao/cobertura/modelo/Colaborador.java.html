@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Colaborador.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Folha de Pagamento</a> &gt; <a href="index.source.html" class="el_package">modelo</a> &gt; <span class="el_source">Colaborador.java</span></div><h1>Colaborador.java</h1><pre class="source lang-java linenums">package modelo;
+
+/**
+ * Colaborador da folha de pagamento. Cada tipo de remuneração é uma subclasse
+ * que define como o salário final é calculado.
+ */
+public abstract class Colaborador {
+
+    /** Nome do tipo Padrão, como aparece nas telas e relatórios. */
+    public static final String TIPO_PADRAO = &quot;Padrão&quot;;
+    /** Nome do tipo Comissionado, como aparece nas telas e relatórios. */
+    public static final String TIPO_COMISSIONADO = &quot;Comissionado&quot;;
+    /** Nome do tipo Produção, como aparece nas telas e relatórios. */
+    public static final String TIPO_PRODUCAO = &quot;Produção&quot;;
+
+    private final int matricula;
+    private final String nome;
+    private double salarioBase;
+
+    /**
+     * Cria um colaborador validando matrícula, nome e salário base (RN002, RN003, RN011).
+     * @param matricula número inteiro maior que zero
+     * @param nome nome obrigatório
+     * @param salarioBase salário base, não negativo
+     * @throws IllegalArgumentException se algum dado for inválido
+     */
+<span class="fc" id="L27">    public Colaborador(int matricula, String nome, double salarioBase) {</span>
+
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (matricula &lt;= 0) {</span>
+<span class="fc" id="L30">            throw new IllegalArgumentException(</span>
+                    &quot;Matrícula inválida: deve ser um número inteiro maior que zero.&quot;);
+        }
+
+<span class="fc bfc" id="L34" title="All 4 branches covered.">        if (nome == null || nome.trim().isEmpty()) {</span>
+<span class="fc" id="L35">            throw new IllegalArgumentException(</span>
+                    &quot;Nome é obrigatório.&quot;);
+        }
+
+<span class="fc" id="L39">        this.matricula = matricula;</span>
+<span class="fc" id="L40">        this.nome = nome.trim();</span>
+<span class="fc" id="L41">        this.salarioBase = validarNaoNegativo(</span>
+                salarioBase, &quot;Salário base não pode ser negativo.&quot;);
+<span class="fc" id="L43">    }</span>
+
+    /**
+     * Calcula o salário final de acordo com o tipo do colaborador.
+     * @return salário final em reais
+     */
+    public abstract double calcularSalario();
+
+    /**
+     * Informa o tipo do colaborador.
+     * @return nome do tipo (Padrão, Comissionado ou Produção)
+     */
+    public abstract String getTipo();
+
+    /** Valor que o colaborador recebe além do salário base (comissão ou produtividade). */
+    public double getAdicional() {
+<span class="fc" id="L59">        return calcularSalario() - salarioBase;</span>
+    }
+
+    /**
+     * Retorna a matrícula.
+     * @return matrícula
+     */
+    public int getMatricula() {
+<span class="fc" id="L67">        return matricula;</span>
+    }
+
+    /**
+     * Retorna o nome.
+     * @return nome sem espaços nas pontas
+     */
+    public String getNome() {
+<span class="fc" id="L75">        return nome;</span>
+    }
+
+    /**
+     * Retorna o salário base.
+     * @return salário base
+     */
+    public double getSalarioBase() {
+<span class="fc" id="L83">        return salarioBase;</span>
+    }
+
+    /**
+     * Altera o salário base.
+     * @param salarioBase novo valor, não negativo
+     * @throws IllegalArgumentException se o valor for inválido
+     */
+    public void setSalarioBase(double salarioBase) {
+<span class="fc" id="L92">        this.salarioBase = validarNaoNegativo(</span>
+                salarioBase, &quot;Salário base não pode ser negativo.&quot;);
+<span class="fc" id="L94">    }</span>
+
+    /** Rejeita valores negativos, NaN e infinitos. */
+    protected static double validarNaoNegativo(double valor, String mensagem) {
+<span class="pc bpc" id="L98" title="1 of 6 branches missed.">        if (Double.isNaN(valor) || Double.isInfinite(valor) || valor &lt; 0) {</span>
+<span class="fc" id="L99">            throw new IllegalArgumentException(mensagem);</span>
+        }
+<span class="fc" id="L101">        return valor;</span>
+    }
+
+    /**
+     * Resume os dados do colaborador em uma linha.
+     * @return texto com matrícula, nome, tipo, valores e salário final
+     */
+    @Override
+    public String toString() {
+<span class="fc" id="L110">        return &quot;Matrícula: &quot; + matricula</span>
+                + &quot; | Nome: &quot; + nome
+<span class="fc" id="L112">                + &quot; | Tipo: &quot; + getTipo()</span>
+<span class="fc" id="L113">                + &quot; | Salário Base: &quot; + Moeda.formatar(salarioBase)</span>
+<span class="fc" id="L114">                + getDetalhes()</span>
+<span class="fc" id="L115">                + &quot; | Salário Final: &quot; + Moeda.formatar(calcularSalario());</span>
+    }
+
+    /** Dados específicos do tipo, já com o separador &quot; | &quot; na frente (vazio para o tipo Padrão). */
+    protected String getDetalhes() {
+<span class="fc" id="L120">        return &quot;&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
