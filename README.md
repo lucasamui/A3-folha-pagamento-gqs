@@ -17,7 +17,11 @@ Depois do cálculo, o sistema gera a folha de pagamento com o valor de cada cola
 
 ## Como executar
 
-É preciso ter o Java 17 ou mais novo e o Maven instalados. Dentro da pasta 05_Codigo_Fonte:
+Para só usar o sistema, basta ter o Java 17 ou mais novo. Dentro da pasta 07_Executavel:
+
+    java -jar folha-pagamento.jar
+
+Para compilar e rodar os testes, também é preciso ter o Maven. Dentro da pasta 05_Codigo_Fonte:
 
     mvn test                                  (roda os testes e gera a cobertura em target/site/jacoco/index.html)
     mvn package                               (gera target/folha-pagamento.jar)
@@ -30,13 +34,13 @@ O banco de dados (`folha_pagamento.db`) é criado na pasta onde o sistema é exe
 - 01_Requisitos: Documento de Visão, ERS e Matriz de Rastreabilidade
 - 02_Analise: diagrama e descrição dos casos de uso
 - 03_Projeto: diagramas UML e Documento de Arquitetura
-- 04_Testes: Plano de Testes, Casos de Teste e registro da execução dos testes
+- 04_Testes: Plano de Testes, Casos de Teste, registro da execução, relatórios do JUnit e do JaCoCo e prints
 - 05_Codigo_Fonte: projeto Maven em Java (código e testes)
 - 06_Banco_Dados: scripts do banco
 - 07_Executavel: versão executável
 - 08_Manuais: Manual do Usuário e Manual Técnico
 - 09_Homologacao: Termo de Homologação
-- 10_Qualidade: Plano de Garantia da Qualidade, registro de defeitos, revisão técnica e checklist final
+- 10_Qualidade: Plano de Garantia da Qualidade, registro de defeitos, métricas, revisão técnica, relatório final e checklist final
 - 11_Apresentacao: material da apresentação
 
 O Planejamento do Projeto (EAP, cronograma e responsáveis) está na raiz do repositório.
