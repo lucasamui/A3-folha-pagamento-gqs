@@ -1,62 +1,50 @@
 # Checklist Final de Entrega (item 22 do Anexo I)
 
-Conferido com os arquivos do repositório `A3-folha-pagamento-gqs` (branch `main`) e com os arquivos preparados para a A3.
+Conferido em 30/11/2026 com os arquivos do repositório `A3-folha-pagamento-gqs` (branch `main`).
 
-Legenda: **[x]** pronto e no repositório | **[~]** preparado, mas ainda não está no repositório ou está incompleto | **[ ]** falta.
+Legenda: **[x]** pronto e no repositório.
 
 ## Documentação
 
 | | Item | Onde está | Situação |
 |---|---|---|---|
-| [x] | Documento de Visão | `01_Requisitos/Documento de Visão.pdf` | Completo (objetivo, escopo, premissas, restrições, benefícios e stakeholders). |
+| [x] | Documento de Visão | `01_Requisitos/Documento de Visão.pdf` | Completo. |
 | [x] | ERS | `01_Requisitos/ERS + Matriz de Rastreabilidade.pdf` | Completa. Matriz com todos os status em "OK" (NC11 corrigida). |
-| [~] | Casos de Uso | `02_Analise/Diagrama casos de Uso.png` | Diagrama com UC01 a UC06. A tabela do Anexo I foi preparada em `02_Analise/Casos_de_Uso.md`. |
-| [x] | Diagramas UML | `03_Projeto/` | Classes, sequência (cadastrar colaborador e gerar folha) e camadas. |
+| [x] | Casos de Uso | `02_Analise/Diagrama casos de Uso.png` e `02_Analise/Casos_de_Uso.md` | UC01 a UC06, com a tabela do Anexo I. |
+| [x] | Diagramas UML | `03_Projeto` | Classes, sequência (cadastrar e gerar folha) e camadas. |
 | [x] | Documento de Arquitetura | `03_Projeto/Documento de Arquitetura.pdf` | Completo. Pacote `ui` atualizado (NC06 corrigida). |
 | [x] | PGQ | `10_Qualidade/Plano de Garantia da Qualidade.pdf` | Completo. |
 | [x] | Plano de Testes | `04_Testes/Plano de Testes.pdf` | Completo. CT031 e CT028 alinhados (NC07 e NC08 corrigidas). |
 | [x] | Casos de Teste | `04_Testes/Casos de Teste.pdf` | 31 casos (CT001 a CT031). |
-| [~] | Registro de Defeitos | `10_Qualidade/Registro_de_Defeitos.md` (preparado) | 6 defeitos corrigidos. Faltam os defeitos que os testes encontrarem. |
-| [ ] | Relatório Final de Qualidade | — | Depende dos resultados dos testes e da cobertura. |
+| [x] | Registro de Defeitos | `10_Qualidade/Registro_de_Defeitos.md` | 6 defeitos, todos fechados. A execução final não encontrou defeito novo. |
+| [x] | Relatório Final de Qualidade | `10_Qualidade/Relatorio_Final_de_Qualidade.md` | Situação dos requisitos, matriz atualizada, testes, métricas, evidências e conclusões. |
 
 ## Produto
 
 | | Item | Onde está | Situação |
 |---|---|---|---|
-| [~] | Código-fonte | `05_Codigo_Fonte` | O repositório tem a versão inicial (4 classes de colaborador e `Main`, sem pacotes, banco ou testes). A versão da A3 (projeto Maven, pacotes `modelo`, `servico`, `repositorio` e `ui`, testes) está preparada e **ainda não foi enviada**. |
-| [~] | Banco de Dados | `06_Banco_Dados` | A pasta só tem README. Os scripts `01_criar_tabela.sql` e `02_massa_teste.sql` estão preparados. |
-| [ ] | Executável | `07_Executavel` | A pasta só tem README. O `.jar` é gerado pelo GitHub Actions depois do envio. |
+| [x] | Código-fonte | `05_Codigo_Fonte` | Projeto Maven com os pacotes `modelo`, `servico`, `repositorio` e `ui`, e 95 testes JUnit. |
+| [x] | Banco de Dados | `06_Banco_Dados` | `01_criar_tabela.sql` e `02_massa_teste.sql`. |
+| [x] | Executável | `07_Executavel/folha-pagamento.jar` | Gerado pelo GitHub Actions. Roda com `java -jar folha-pagamento.jar`. |
 
 ## Cliente
 
 | | Item | Onde está | Situação |
 |---|---|---|---|
-| [~] | Manual do Usuário | `08_Manuais/Manual_do_Usuario.md` (preparado) | Falta inserir os prints. |
-| [~] | Manual Técnico | `08_Manuais/Manual_Tecnico.md` (preparado) | Pronto para revisão da dupla. |
-| [ ] | Termo de Homologação | `09_Homologacao` | Só pode ser preenchido depois dos testes de aceitação, com data e assinaturas. |
+| [x] | Manual do Usuário | `08_Manuais/Manual_do_Usuario.md` | Instalação, configuração, operação e relatórios, com prints. |
+| [x] | Manual Técnico | `08_Manuais/Manual_Tecnico.md` | Arquitetura, modelo de dados, estrutura do código, dependências e manutenção. |
+| [x] | Termo de Homologação | `09_Homologacao/Termo_de_Homologacao.md` | Homologado em 30/11/2026. |
 
 ## Outros entregáveis do enunciado
 
-| | Item | Situação |
+| | Item | Onde está |
 |---|---|---|
-| [x] | Planejamento do Projeto (A1, item 5.8: EAP, cronograma e responsáveis) | `Planejamento do Projeto.pdf`, na raiz (NC09 corrigida). |
-| [~] | Testes unitários, de integração e de aceitação (A3, itens 6.3 a 6.5) | Código dos testes preparado e `04_Testes/Execucao_Casos_de_Teste.md` para registrar a execução. Falta executar e anexar os relatórios. |
-| [~] | Relatório de Revisão Técnica (A3, item 6.8) | `10_Qualidade/Relatorio_de_Revisao_Tecnica.md` preparado. Falta a data e anexar o resultado do GitHub Actions. |
-| [ ] | Métricas e Indicadores (A3, item 6.7) | Dependem da cobertura e dos casos aprovados. |
-| [ ] | Apresentação (`11_Apresentacao`) | Só tem README. |
+| [x] | Planejamento do Projeto (A1, item 5.8) | `Planejamento do Projeto.pdf`, na raiz. |
+| [x] | Testes unitários, de integração e de aceitação (A3, itens 6.3 a 6.5) | Código em `05_Codigo_Fonte/src/test`, relatórios em `04_Testes/Relatorios_Execucao` e execução dos 31 casos em `04_Testes/Execucao_Casos_de_Teste.md`, com prints em `04_Testes/Evidencias`. |
+| [x] | Métricas e Indicadores (A3, item 6.7) | `10_Qualidade/Metricas_e_Indicadores.md`. |
+| [x] | Relatório de Revisão Técnica (A3, item 6.8) | `10_Qualidade/Relatorio_de_Revisao_Tecnica.md`. NC01 a NC12 corrigidas; NC13 registrada como melhoria. |
+| [x] | Apresentação | `11_Apresentacao/Apresentacao_Folha_de_Pagamento.pptx`. |
 
 ## Resumo
 
-| Grupo | Itens | Prontos no repositório | Preparados, falta enviar ou completar | Faltam |
-|---|---|---|---|---|
-| Documentação | 10 | 7 | 2 | 1 |
-| Produto | 3 | 0 | 2 | 1 |
-| Cliente | 3 | 0 | 2 | 1 |
-
-## Próximos passos
-
-1. Enviar os arquivos preparados por uma branch e um pull request (PGQ, seção 3) e apagar do repositório os 5 `.java` antigos de `05_Codigo_Fonte`, que passam a existir dentro de `src/main/java`.
-2. Conferir o resultado do GitHub Actions: testes, cobertura (meta de 80%) e o `.jar`. Copiar o `.jar` para `07_Executavel`.
-3. Executar os casos de teste de sistema, tirar os prints e preencher `Execucao_Casos_de_Teste.md`.
-4. ~~Corrigir os documentos da A1 apontados em NC06 a NC08.~~ Feito.
-5. Preencher o Termo de Homologação, o Relatório Final e as métricas.
+Todos os itens do checklist do Anexo I e dos entregáveis da A1 e da A3 estão no repositório.
