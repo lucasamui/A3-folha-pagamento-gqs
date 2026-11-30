@@ -12,9 +12,9 @@ Legenda: **[x]** pronto e no repositório | **[~]** preparado, mas ainda não es
 | [x] | ERS | `01_Requisitos/ERS + Matriz de Rastreabilidade.pdf` | Completa. Matriz com todos os status em "OK" (NC11 corrigida). |
 | [~] | Casos de Uso | `02_Analise/Diagrama casos de Uso.png` | Diagrama com UC01 a UC06. A tabela do Anexo I foi preparada em `02_Analise/Casos_de_Uso.md`. |
 | [x] | Diagramas UML | `03_Projeto/` | Classes, sequência (cadastrar colaborador e gerar folha) e camadas. |
-| [x] | Documento de Arquitetura | `03_Projeto/Documento de Arquitetura.pdf` | Completo. Ajustar o nome do pacote `interface` (NC06). |
+| [x] | Documento de Arquitetura | `03_Projeto/Documento de Arquitetura.pdf` | Completo. Pacote `ui` atualizado (NC06 corrigida). |
 | [x] | PGQ | `10_Qualidade/Plano de Garantia da Qualidade.pdf` | Completo. |
-| [x] | Plano de Testes | `04_Testes/Plano de Testes.pdf` | Completo. Alinhar o CT031 e incluir o CT028 (NC07 e NC08). |
+| [x] | Plano de Testes | `04_Testes/Plano de Testes.pdf` | Completo. CT031 e CT028 alinhados (NC07 e NC08 corrigidas). |
 | [x] | Casos de Teste | `04_Testes/Casos de Teste.pdf` | 31 casos (CT001 a CT031). |
 | [~] | Registro de Defeitos | `10_Qualidade/Registro_de_Defeitos.md` (preparado) | 6 defeitos corrigidos. Faltam os defeitos que os testes encontrarem. |
 | [ ] | Relatório Final de Qualidade | — | Depende dos resultados dos testes e da cobertura. |
@@ -58,5 +58,5 @@ Legenda: **[x]** pronto e no repositório | **[~]** preparado, mas ainda não es
 1. Enviar os arquivos preparados por uma branch e um pull request (PGQ, seção 3) e apagar do repositório os 5 `.java` antigos de `05_Codigo_Fonte`, que passam a existir dentro de `src/main/java`.
 2. Conferir o resultado do GitHub Actions: testes, cobertura (meta de 80%) e o `.jar`. Copiar o `.jar` para `07_Executavel`.
 3. Executar os casos de teste de sistema, tirar os prints e preencher `Execucao_Casos_de_Teste.md`.
-4. Corrigir os documentos da A1 apontados em NC06 a NC08.
+4. ~~Corrigir os documentos da A1 apontados em NC06 a NC08.~~ Feito.
 5. Preencher o Termo de Homologação, o Relatório Final e as métricas.

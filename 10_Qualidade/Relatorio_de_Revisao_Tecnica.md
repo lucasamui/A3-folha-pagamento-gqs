@@ -29,9 +29,9 @@
 | NC03 | Código inicial | Percentual acima de 100 aceito (RN009). | Corrigido (BUG003). |
 | NC04 | Código inicial | Mensagens de erro com e sem acento. | Corrigido (BUG005). |
 | NC05 | Código inicial | Sem Javadoc, contra o PGQ, seção 2. | Corrigido (BUG006). |
-| NC06 | Documento de Arquitetura, seção 3 | O pacote da interface se chama `interface`, palavra reservada do Java. | No código o pacote é `ui`. **Atualizar o documento.** |
-| NC07 | Plano de Testes x Casos de Teste | O CT031 é *Unitário* no Plano e *Sistema* nos Casos de Teste. | **Alinhar os dois documentos.** |
-| NC08 | Plano de Testes | O CT028 (revisão técnica) não aparece na tabela de níveis. | **Incluir o CT028 no Plano.** |
+| NC06 | Documento de Arquitetura, seção 3 | O pacote da interface se chama `interface`, palavra reservada do Java. | Documento atualizado: pacote `ui`, com as classes Main e Menu. |
+| NC07 | Plano de Testes x Casos de Teste | O CT031 é *Unitário* no Plano e *Sistema* nos Casos de Teste. | Plano atualizado: CT031 no nível Sistema. |
+| NC08 | Plano de Testes | O CT028 (revisão técnica) não aparece na tabela de níveis. | Plano atualizado: linha Revisão técnica com o CT028. |
 | NC09 | Repositório | O README diz que o Planejamento do Projeto (EAP, cronograma e responsáveis) está na raiz, mas o arquivo não está no repositório. | Incluído `Planejamento do Projeto.pdf` na raiz. |
 | NC10 | Repositório | O README ensinava a executar com `javac *.java`. | README atualizado para Maven. |
 | NC11 | ERS | Matriz de rastreabilidade com todos os status em "Pendente". | Status atualizados para OK depois da execução dos testes. |
@@ -40,7 +40,7 @@
 
 ## 3. Correções realizadas
 
-As não conformidades NC01 a NC05 e NC09 a NC12 foram corrigidas. As demais estão marcadas em negrito como ação pendente.
+As não conformidades NC01 a NC12 foram corrigidas. A NC13 fica registrada como melhoria para as próximas versões.
 
 ## 4. Lições aprendidas
 
