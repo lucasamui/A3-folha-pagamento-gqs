@@ -1,0 +1,50 @@
+# Relatório de Revisão Técnica
+
+| Item | Informação |
+|---|---|
+| Projeto | Sistema de Folha de Pagamento |
+| Data | (preencher) |
+| Participantes | Lucas Veras Amui e Peterson Luis Taborda Garcia |
+| Base da revisão | Código-fonte da A3 conferido contra a ERS, o Documento de Arquitetura, os diagramas da A1, o Plano de Testes, os Casos de Teste e o PGQ |
+
+## 1. Checklist de revisão de código (PGQ, seção 4)
+
+| Nº | Item | Situação | Observação |
+|---|---|---|---|
+| 1 | O código compila e todos os testes passam. | Parcial | O código compila e os testes unitários (sem banco) passaram. Os testes com banco e o menu rodam no GitHub Actions: anexar o resultado. |
+| 2 | Segue o padrão de nomes e formatação da seção 2. | Atendido | Javadoc em todas as classes e métodos públicos, números fixos em constantes, atributos `private`, 4 espaços. |
+| 3 | Todas as entradas são validadas (RN002 a RN007, RN009, RN011 e RN012). | Atendido | Testes CT005 a CT012, CT030 e CT031. |
+| 4 | O programa não trava quando recebe um valor inválido. | Parcial | O menu trata as entradas inválidas e continua. A evidência final (CT013 e CT031 no sistema) depende da execução. |
+| 5 | Os cálculos batem com as fórmulas da ERS. | Atendido | Testes CT014 a CT018. |
+| 6 | Toda alteração nova tem teste. | Atendido | Testes por classe e por caso de teste (CT001 a CT031). |
+| 7 | Não tem código repetido nem código comentado sem uso. | Atendido | Sem código comentado. As leituras do menu têm uma pequena repetição entre as versões obrigatória e opcional. |
+| 8 | As mensagens mostradas ao usuário estão corretas e sem erro de digitação. | Atendido | Mensagens padronizadas e acentuadas. Conferir nos prints. |
+
+## 2. Não conformidades e problemas encontrados
+
+| Nº | Onde | Problema | Correção / ação |
+|---|---|---|---|
+| NC01 | Código inicial | Matrícula como texto, aceitando `12A`, `0` e `-5` (RN011). | Corrigido (BUG001). |
+| NC02 | Código inicial | Quantidade produzida aceitando casas decimais (RN012). | Corrigido (BUG002). |
+| NC03 | Código inicial | Percentual acima de 100 aceito (RN009). | Corrigido (BUG003). |
+| NC04 | Código inicial | Mensagens de erro com e sem acento. | Corrigido (BUG005). |
+| NC05 | Código inicial | Sem Javadoc, contra o PGQ, seção 2. | Corrigido (BUG006). |
+| NC06 | Documento de Arquitetura, seção 3 | O pacote da interface se chama `interface`, palavra reservada do Java. | No código o pacote é `ui`. **Atualizar o documento.** |
+| NC07 | Plano de Testes x Casos de Teste | O CT031 é *Unitário* no Plano e *Sistema* nos Casos de Teste. | **Alinhar os dois documentos.** |
+| NC08 | Plano de Testes | O CT028 (revisão técnica) não aparece na tabela de níveis. | **Incluir o CT028 no Plano.** |
+| NC09 | Repositório | O README diz que o Planejamento do Projeto (EAP, cronograma e responsáveis) está na raiz, mas o arquivo não está no repositório. | **Incluir o documento** (entregável 5.8 da A1). |
+| NC10 | Repositório | O README ensinava a executar com `javac *.java`. | README atualizado para Maven. |
+| NC11 | ERS | Matriz de rastreabilidade com todos os status em "Pendente". | **Atualizar para OK** depois da execução dos testes. |
+| NC12 | Análise | O diagrama de casos de uso não tinha a tabela do Anexo I. | Criado `02_Analise/Casos_de_Uso.md`. |
+| NC13 | Processo (PGQ, seção 3) | O PGQ exige branches, pull requests revisados e commits no padrão `feat:`, `fix:`, `test:`. A `main` tem 1 commit. | Enviar a A3 por branch e pull request, com commits no padrão, dos dois integrantes. |
+
+## 3. Correções realizadas
+
+As não conformidades NC01 a NC05, NC10 e NC12 foram corrigidas. As demais estão marcadas em negrito como ação pendente.
+
+## 4. Lições aprendidas
+
+- Conferir o código contra a ERS logo no início teria evitado as falhas de validação (matrícula, quantidade e percentual).
+- Documentos e código precisam ser revisados juntos: o nome de pacote reservado só apareceu na hora de implementar.
+- Manter a matriz de rastreabilidade atualizada a cada teste evita deixar tudo para o fim.
+- Rodar os testes automaticamente a cada envio (GitHub Actions) mostra problemas mais cedo.

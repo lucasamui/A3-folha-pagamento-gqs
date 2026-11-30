@@ -17,26 +17,27 @@ Depois do cálculo, o sistema gera a folha de pagamento com o valor de cada cola
 
 ## Como executar
 
-É preciso ter o Java 17 ou mais novo instalado. Dentro da pasta 05_Codigo_Fonte:
+É preciso ter o Java 17 ou mais novo e o Maven instalados. Dentro da pasta 05_Codigo_Fonte:
 
-    javac *.java
-    java Main
+    mvn test                                  (roda os testes e gera a cobertura em target/site/jacoco/index.html)
+    mvn package                               (gera target/folha-pagamento.jar)
+    java -jar target/folha-pagamento.jar      (abre o menu no console)
 
-Por enquanto o código tem as classes dos colaboradores e um exemplo de cálculo. O sistema completo, com menu e banco de dados, vai ser entregue na A3.
+O banco de dados (`folha_pagamento.db`) é criado na pasta onde o sistema é executado. A cada envio ao GitHub, o fluxo `.github/workflows/ci.yml` roda os testes e gera o `.jar` (aba Actions).
 
 ## Onde está cada coisa
 
 - 01_Requisitos: Documento de Visão, ERS e Matriz de Rastreabilidade
-- 02_Analise: diagrama de casos de uso
+- 02_Analise: diagrama e descrição dos casos de uso
 - 03_Projeto: diagramas UML e Documento de Arquitetura
-- 04_Testes: Plano de Testes e Casos de Teste
-- 05_Codigo_Fonte: código em Java
-- 06_Banco_Dados: scripts do banco (A3)
-- 07_Executavel: versão executável (A3)
-- 08_Manuais: Manual do Usuário e Manual Técnico (A3)
-- 09_Homologacao: Termo de Homologação (A3)
-- 10_Qualidade: Plano de Garantia da Qualidade, defeitos e métricas
-- 11_Apresentacao: material da apresentação (A3)
+- 04_Testes: Plano de Testes, Casos de Teste e registro da execução dos testes
+- 05_Codigo_Fonte: projeto Maven em Java (código e testes)
+- 06_Banco_Dados: scripts do banco
+- 07_Executavel: versão executável
+- 08_Manuais: Manual do Usuário e Manual Técnico
+- 09_Homologacao: Termo de Homologação
+- 10_Qualidade: Plano de Garantia da Qualidade, registro de defeitos, revisão técnica e checklist final
+- 11_Apresentacao: material da apresentação
 
 O Planejamento do Projeto (EAP, cronograma e responsáveis) está na raiz do repositório.
 
