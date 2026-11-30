@@ -32,15 +32,15 @@
 | NC06 | Documento de Arquitetura, seção 3 | O pacote da interface se chama `interface`, palavra reservada do Java. | No código o pacote é `ui`. **Atualizar o documento.** |
 | NC07 | Plano de Testes x Casos de Teste | O CT031 é *Unitário* no Plano e *Sistema* nos Casos de Teste. | **Alinhar os dois documentos.** |
 | NC08 | Plano de Testes | O CT028 (revisão técnica) não aparece na tabela de níveis. | **Incluir o CT028 no Plano.** |
-| NC09 | Repositório | O README diz que o Planejamento do Projeto (EAP, cronograma e responsáveis) está na raiz, mas o arquivo não está no repositório. | **Incluir o documento** (entregável 5.8 da A1). |
+| NC09 | Repositório | O README diz que o Planejamento do Projeto (EAP, cronograma e responsáveis) está na raiz, mas o arquivo não está no repositório. | Incluído `Planejamento do Projeto.pdf` na raiz. |
 | NC10 | Repositório | O README ensinava a executar com `javac *.java`. | README atualizado para Maven. |
-| NC11 | ERS | Matriz de rastreabilidade com todos os status em "Pendente". | **Atualizar para OK** depois da execução dos testes. |
+| NC11 | ERS | Matriz de rastreabilidade com todos os status em "Pendente". | Status atualizados para OK depois da execução dos testes. |
 | NC12 | Análise | O diagrama de casos de uso não tinha a tabela do Anexo I. | Criado `02_Analise/Casos_de_Uso.md`. |
 | NC13 | Processo (PGQ, seção 3) | O PGQ exige branches, pull requests revisados e commits no padrão `feat:`, `fix:`, `test:`. A `main` tem 1 commit. | A A3 foi enviada em commits no padrão (`feat:`, `ci:`, `docs:`, `test:`, `build:`), mas direto na `main`, sem branch e pull request. Fica como melhoria para as próximas versões. |
 
 ## 3. Correções realizadas
 
-As não conformidades NC01 a NC05, NC10 e NC12 foram corrigidas. As demais estão marcadas em negrito como ação pendente.
+As não conformidades NC01 a NC05 e NC09 a NC12 foram corrigidas. As demais estão marcadas em negrito como ação pendente.
 
 ## 4. Lições aprendidas
 

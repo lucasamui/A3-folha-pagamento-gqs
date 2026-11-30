@@ -9,7 +9,7 @@ Legenda: **[x]** pronto e no repositório | **[~]** preparado, mas ainda não es
 | | Item | Onde está | Situação |
 |---|---|---|---|
 | [x] | Documento de Visão | `01_Requisitos/Documento de Visão.pdf` | Completo (objetivo, escopo, premissas, restrições, benefícios e stakeholders). |
-| [x] | ERS | `01_Requisitos/ERS + Matriz de Rastreabilidade.pdf` | Completa. A coluna Status da matriz está toda "Pendente": atualizar no fim (NC11). |
+| [x] | ERS | `01_Requisitos/ERS + Matriz de Rastreabilidade.pdf` | Completa. Matriz com todos os status em "OK" (NC11 corrigida). |
 | [~] | Casos de Uso | `02_Analise/Diagrama casos de Uso.png` | Diagrama com UC01 a UC06. A tabela do Anexo I foi preparada em `02_Analise/Casos_de_Uso.md`. |
 | [x] | Diagramas UML | `03_Projeto/` | Classes, sequência (cadastrar colaborador e gerar folha) e camadas. |
 | [x] | Documento de Arquitetura | `03_Projeto/Documento de Arquitetura.pdf` | Completo. Ajustar o nome do pacote `interface` (NC06). |
@@ -39,7 +39,7 @@ Legenda: **[x]** pronto e no repositório | **[~]** preparado, mas ainda não es
 
 | | Item | Situação |
 |---|---|---|
-| [ ] | Planejamento do Projeto (A1, item 5.8: EAP, cronograma e responsáveis) | O README diz que está na raiz, mas o arquivo **não está no repositório** (NC09). Vale 5 pontos na A1. |
+| [x] | Planejamento do Projeto (A1, item 5.8: EAP, cronograma e responsáveis) | `Planejamento do Projeto.pdf`, na raiz (NC09 corrigida). |
 | [~] | Testes unitários, de integração e de aceitação (A3, itens 6.3 a 6.5) | Código dos testes preparado e `04_Testes/Execucao_Casos_de_Teste.md` para registrar a execução. Falta executar e anexar os relatórios. |
 | [~] | Relatório de Revisão Técnica (A3, item 6.8) | `10_Qualidade/Relatorio_de_Revisao_Tecnica.md` preparado. Falta a data e anexar o resultado do GitHub Actions. |
 | [ ] | Métricas e Indicadores (A3, item 6.7) | Dependem da cobertura e dos casos aprovados. |
@@ -58,5 +58,5 @@ Legenda: **[x]** pronto e no repositório | **[~]** preparado, mas ainda não es
 1. Enviar os arquivos preparados por uma branch e um pull request (PGQ, seção 3) e apagar do repositório os 5 `.java` antigos de `05_Codigo_Fonte`, que passam a existir dentro de `src/main/java`.
 2. Conferir o resultado do GitHub Actions: testes, cobertura (meta de 80%) e o `.jar`. Copiar o `.jar` para `07_Executavel`.
 3. Executar os casos de teste de sistema, tirar os prints e preencher `Execucao_Casos_de_Teste.md`.
-4. Corrigir os documentos da A1 apontados em NC06 a NC09 e NC11.
+4. Corrigir os documentos da A1 apontados em NC06 a NC08.
 5. Preencher o Termo de Homologação, o Relatório Final e as métricas.
