@@ -1,5 +1,12 @@
 # Sistema de Folha de Pagamento
 
+[![CI](https://github.com/lucasamui/A3-folha-pagamento-gqs/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasamui/A3-folha-pagamento-gqs/actions/workflows/ci.yml)
+![Java 17](https://img.shields.io/badge/Java-17-blue)
+![Testes](https://img.shields.io/badge/testes-95%20passando-brightgreen)
+![Cobertura](https://img.shields.io/badge/cobertura-86%2C65%25-brightgreen)
+
+Sistema de folha de pagamento em Java, feito com foco em Garantia da Qualidade de Software: requisitos rastreados, testes automatizados em três níveis, cobertura medida com JaCoCo e integração contínua no GitHub Actions.
+
 Trabalho Integrador da disciplina de Garantia da Qualidade de Software (A1 e A3).
 
 O sistema cadastra os colaboradores de uma empresa e calcula automaticamente quanto cada um tem a receber. São três tipos de colaborador:
@@ -10,10 +17,27 @@ O sistema cadastra os colaboradores de uma empresa e calcula automaticamente qua
 
 Depois do cálculo, o sistema gera a folha de pagamento com o valor de cada colaborador e um resumo com o total da folha.
 
+![Folha de pagamento gerada pelo sistema](04_Testes/Evidencias/06_CT023_CT025_folha.png)
+
+## Resultados
+
+| Indicador | Resultado |
+|---|---|
+| Testes automatizados | 95 (52 unitários, 21 de integração e 22 de sistema), todos passando |
+| Cobertura de linhas | 86,65% (meta: 80%) |
+| Cobertura de ramos | 88,98% |
+| Casos de teste executados | 31 de 31 aprovados |
+| Defeitos | 6 encontrados na revisão, 6 corrigidos |
+| Nota da A3 | 37 de 40 (9,25) |
+
+## Tecnologias
+
+Java 17, Maven, SQLite (JDBC), JUnit 5, JaCoCo e GitHub Actions.
+
 ## Equipe
 
-- Lucas Veras Amui
-- Peterson Luis Taborda Garcia
+- Lucas Veras Amui: documentação, execução dos testes, qualidade e homologação
+- Peterson Luis Taborda Garcia: desenvolvimento e testes automatizados
 
 ## Como executar
 
