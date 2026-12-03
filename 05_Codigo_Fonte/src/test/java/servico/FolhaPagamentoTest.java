@@ -121,6 +121,15 @@ class FolhaPagamentoTest {
     }
 
     @Test
+    void totalQuePassaDoLimiteERecusado() {
+        List<Colaborador> lista = new ArrayList<>();
+        lista.add(new ColaboradorPadrao(1, "João Silva", 1e308));
+        lista.add(new ColaboradorPadrao(2, "Ana Lima", 1e308));
+        assertThrows(IllegalArgumentException.class, () -> FolhaPagamento.calcularTotal(lista));
+        assertThrows(IllegalArgumentException.class, () -> FolhaPagamento.calcularTotalPorTipo(lista));
+    }
+
+    @Test
     void repositorioNuloERejeitado() {
         assertThrows(IllegalArgumentException.class, () -> new FolhaPagamento(null));
     }

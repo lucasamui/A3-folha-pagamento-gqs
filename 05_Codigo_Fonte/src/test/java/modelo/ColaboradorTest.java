@@ -197,6 +197,39 @@ class ColaboradorTest {
         assertEquals(1500, new ColaboradorComissionado(2, "Bia", 1000, 500, 100).calcularSalario(), DELTA);
     }
 
+    // ---------- estouro numérico (valores muito altos) ----------
+
+    @Test
+    void valoresQueEstouramOCalculoSaoRecusados() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                () -> new ColaboradorComissionado(1, "Ana", 1000, 1e308, 1e300));
+        assertTrue(e.getMessage().contains("muito altos"));
+        assertThrows(IllegalArgumentException.class,
+                () -> new ColaboradorProducao(2, "Pedro", 1000, 1000, Double.MAX_VALUE));
+    }
+
+    @Test
+    void settersDoComissionadoQueEstouramMantemOValorAnterior() {
+        ColaboradorComissionado c = new ColaboradorComissionado(2, "Maria", 2500, 10000, 300);
+        assertThrows(IllegalArgumentException.class, () -> c.setValorVendas(Double.MAX_VALUE));
+        assertThrows(IllegalArgumentException.class, () -> c.setPercentualComissao(1e307));
+        assertEquals(10000, c.getValorVendas(), DELTA);
+        assertEquals(300, c.getPercentualComissao(), DELTA);
+
+        ColaboradorComissionado alto = new ColaboradorComissionado(3, "Bia", 0, 1e308, 100);
+        assertThrows(IllegalArgumentException.class, () -> alto.setSalarioBase(1e308));
+        assertEquals(0, alto.getSalarioBase(), DELTA);
+    }
+
+    @Test
+    void settersDaProducaoQueEstouramMantemOValorAnterior() {
+        ColaboradorProducao c = new ColaboradorProducao(3, "Pedro", 2000, 2, 1e307);
+        assertThrows(IllegalArgumentException.class, () -> c.setQuantidadeProduzida(100));
+        assertEquals(2, c.getQuantidadeProduzida());
+        assertThrows(IllegalArgumentException.class, () -> c.setValorPorUnidade(Double.MAX_VALUE));
+        assertEquals(1e307, c.getValorPorUnidade(), 1e300);
+    }
+
     // ---------- RN010: valores em reais com duas casas ----------
 
     @Test

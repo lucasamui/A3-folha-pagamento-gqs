@@ -13,6 +13,10 @@ public abstract class Colaborador {
     /** Nome do tipo Produção, como aparece nas telas e relatórios. */
     public static final String TIPO_PRODUCAO = "Produção";
 
+    /** Mensagem para valores tão altos que o salário final não pode ser calculado. */
+    protected static final String MENSAGEM_VALOR_ALTO =
+            "Valores muito altos: o salário final passa do limite que o sistema consegue calcular.";
+
     private final int matricula;
     private final String nome;
     private double salarioBase;
@@ -89,8 +93,26 @@ public abstract class Colaborador {
      * @throws IllegalArgumentException se o valor for inválido
      */
     public void setSalarioBase(double salarioBase) {
+        double anterior = this.salarioBase;
         this.salarioBase = validarNaoNegativo(
                 salarioBase, "Salário base não pode ser negativo.");
+        try {
+            validarSalarioFinal();
+        } catch (IllegalArgumentException e) {
+            this.salarioBase = anterior;
+            throw e;
+        }
+    }
+
+    /**
+     * Confere se o salário final cabe no cálculo. Valores muito altos (ex.: comissão de 1e300%)
+     * dariam um resultado infinito; nesse caso o valor é recusado.
+     * @throws IllegalArgumentException se o salário final passar do limite
+     */
+    protected void validarSalarioFinal() {
+        if (Double.isInfinite(calcularSalario())) {
+            throw new IllegalArgumentException(MENSAGEM_VALOR_ALTO);
+        }
     }
 
     /** Rejeita valores negativos, NaN e infinitos. */
