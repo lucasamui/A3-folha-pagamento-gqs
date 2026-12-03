@@ -43,7 +43,7 @@ Legenda: **[x]** pronto e no repositório.
 | [x] | Testes unitários, de integração e de aceitação (A3, itens 6.3 a 6.5) | Código em `05_Codigo_Fonte/src/test`, relatórios em `04_Testes/Relatorios_Execucao` e execução dos 32 casos em `04_Testes/Execucao_Casos_de_Teste.md`, com prints em `04_Testes/Evidencias`. |
 | [x] | Métricas e Indicadores (A3, item 6.7) | `10_Qualidade/Metricas_e_Indicadores.md`. Com densidade de defeitos (7,5 defeitos/KLOC). |
 | [x] | Relatório de Revisão Técnica (A3, item 6.8) | `10_Qualidade/Relatorio_de_Revisao_Tecnica.md`. NC01 a NC12 corrigidas; NC13 registrada como melhoria; NC14 a NC17 (avaliação da A3) corrigidas em 03/12/2026. |
-| [x] | Apresentação | `11_Apresentacao/Apresentacao_Folha_de_Pagamento.pptx`. |
+| [x] | Apresentação | Feita em aula. Os slides não ficam no repositório (ver `11_Apresentacao/README.md`). |
 
 ## Resumo
 

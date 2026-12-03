@@ -65,7 +65,7 @@ O banco de dados (`folha_pagamento.db`) é criado na pasta onde o sistema é exe
 - 08_Manuais: Manual do Usuário e Manual Técnico
 - 09_Homologacao: Termo de Homologação
 - 10_Qualidade: Plano de Garantia da Qualidade, registro de defeitos, métricas, revisão técnica, relatório final e checklist final
-- 11_Apresentacao: material da apresentação
+- 11_Apresentacao: informação sobre a apresentação (feita em aula)
 
 O Planejamento do Projeto (EAP, cronograma e responsáveis) está na raiz do repositório.
 
