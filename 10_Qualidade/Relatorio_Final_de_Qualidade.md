@@ -14,7 +14,7 @@
 | Cobertura | 87,2% das linhas e 89,3% dos ramos (meta do PGQ: 80%) |
 | Defeitos | 6 encontrados, 6 corrigidos, nenhum em aberto e nenhum crítico |
 | Casos Aprovados | 32 de 32 (100%) |
-| Testes automatizados | 102 de 102 aprovados |
+| Testes automatizados | 110 de 110 aprovados |
 | Requisitos atendidos | 22 de 22 requisitos do cliente e 4 de 4 decisões da equipe |
 | Densidade de defeitos | 7,5 defeitos/KLOC (6 defeitos em 0,797 KLOC) |
 
@@ -22,18 +22,20 @@ As três metas do PGQ foram atingidas: cobertura acima de 80%, nenhum defeito cr
 
 ## 2. Correções feitas depois da avaliação
 
-A avaliação da A3 (30/11/2026) apontou quatro pontos, corrigidos em 03/12/2026:
+A avaliação da A3 (30/11/2026) apontou quatro pontos e duas recomendações, tratados em 03/12/2026:
 
 | Ponto da avaliação | O que foi feito |
 |---|---|
 | A comissão não podia passar de 100%, sem base nos requisitos do cliente. | Limite retirado. RN009, CT010 e BUG003 revisados. Teste de regressão com base R$ 1.000,00, vendas R$ 2.000,00 e 150%: adicional R$ 3.000,00 e final R$ 4.000,00, conferido no cadastro, no banco e na folha. |
 | Faltava a folha individual, pedida pelo cliente. | Nova opção 7 no menu e método `formatarFolhaIndividual` na `FolhaPagamento`, com matrícula, nome, tipo, base, adicional e final. Matrícula inexistente mostra aviso. Novo CT032. |
 | As Métricas não tinham a densidade de defeitos. | Incluída com fórmula, tamanho medido, período e escopo: 7,5 defeitos/KLOC. |
-| O "26 de 26 requisitos" misturava pedidos do cliente com decisões da equipe. | Matriz abaixo com a coluna Origem. |
+| O "26 de 26 requisitos" misturava pedidos do cliente com decisões da equipe. | Matriz abaixo com a coluna Origem. A RN010, a RN011 e a RN012 ficam registradas como pendentes de validação com o cliente. |
+| Recomendação: proteger o cálculo contra estouro numérico. | Valores tão altos que o salário final ou o total da folha dariam infinito agora são recusados com mensagem, e o valor anterior é mantido. Testes em `ColaboradorTest` e `FolhaPagamentoTest`. |
+| Recomendação: testar falhas de acesso ao banco. | Quatro testes novos em `ColaboradorRepositorioTest`: arquivo que não é banco, banco fechado, gravação recusada pelo banco e tipo desconhecido gravado no banco. |
 
 ## 3. Situação dos requisitos (Matriz de Rastreabilidade atualizada)
 
-Resumo: 22 requisitos do cliente, todos atendidos, e 4 decisões da equipe, todas atendidas (a RN009 revisada). Na versão de 30/11/2026 o RF007 estava incompleto, porque o cliente pede folha individual e consolidada e só a consolidada existia.
+Resumo: 22 requisitos do cliente, todos atendidos, e 4 decisões da equipe, todas atendidas (a RN009 revisada). A RN010, a RN011 e a RN012 são mais restritivas do que o pedido do cliente e ainda precisam ser validadas com ele. Na versão de 30/11/2026 o RF007 estava incompleto, porque o cliente pede folha individual e consolidada e só a consolidada existia.
 
 Coluna **Origem**: *Cliente* é o que foi pedido no levantamento (T1); *Equipe* é regra criada pela equipe na A1 para fechar lacunas.
 
@@ -70,8 +72,8 @@ Coluna **Origem**: *Cliente* é o que foi pedido no levantamento (T1); *Equipe* 
 
 | Nível | Como foi feito | Resultado |
 |---|---|---|
-| Unitário | JUnit 5, sem banco | 53 testes aprovados |
-| Integração | JUnit 5 com SQLite em arquivo temporário | 25 testes aprovados |
+| Unitário | JUnit 5, sem banco | 57 testes aprovados |
+| Integração | JUnit 5 com SQLite em arquivo temporário | 29 testes aprovados |
 | Sistema | JUnit 5 simulando o menu, e execução manual do `.jar` | 24 testes aprovados e 13 casos conferidos à mão com print |
 | Aceitação | Cenários dos casos de teste com resultado esperado, executados pelo menu | 32 de 32 casos aprovados |
 
@@ -96,11 +98,12 @@ Ver `10_Qualidade/Metricas_e_Indicadores.md`. Em resumo, a cobertura ficou em 87
 
 O sistema atende a todos os requisitos do cliente e às regras definidas pela equipe na A1. Os três tipos de colaborador são cadastrados com validação, o salário é calculado automaticamente, a folha geral, a folha individual e o resumo por tipo são gerados e os dados ficam salvos no SQLite entre uma execução e outra.
 
-Os seis defeitos encontrados vieram da revisão do código contra a ERS e foram corrigidos antes da execução final. A maior parte era de validação (matrícula, quantidade e percentual), ligada às regras criadas pela equipe na A1 (RN009 a RN012). A avaliação mostrou o outro lado disso: o teto de 100% na comissão (RN009) não tinha base no pedido do cliente e foi retirado. Regra criada pela equipe precisa ser confirmada com o cliente antes de virar validação no código.
+Os seis defeitos encontrados vieram da revisão do código contra a ERS e foram corrigidos antes da execução final. A maior parte era de validação (matrícula, quantidade e percentual), ligada às regras criadas pela equipe na A1 (RN009 a RN012). A avaliação mostrou o outro lado disso: o teto de 100% na comissão (RN009) não tinha base no pedido do cliente e foi retirado. Regra criada pela equipe precisa ser confirmada com o cliente antes de virar validação no código. Por isso a RN010, a RN011 e a RN012 ficam registradas como pendentes de validação com o cliente.
 
 Ficam como pontos de melhoria para uma próxima versão:
 
-- aumentar a cobertura do pacote `repositorio` (76,4%), testando falhas de acesso ao banco;
+- validar com o cliente a RN010, a RN011 e a RN012;
+- trocar `double` por `BigDecimal` nos valores em dinheiro;
 - usar branches e pull requests revisados, como o PGQ prevê. Na entrega da A3 os commits foram feitos direto na `main`; as correções de 03/12/2026 já foram feitas em branch e enviadas por pull request.
 
 Com isso, a equipe considera o sistema pronto para homologação. Ver o Termo de Homologação em `09_Homologacao`.

@@ -18,17 +18,17 @@
 
 | Classe de teste | Nível | Testes | Aprovados |
 |---|---|---|---|
-| ColaboradorTest | Unitário | 29 | 29 |
+| ColaboradorTest | Unitário | 32 | 32 |
 | CasosUnitariosTest | Unitário | 15 | 15 |
-| FolhaPagamentoTest | Unitário | 9 | 9 |
-| ColaboradorRepositorioTest | Integração | 13 | 13 |
+| FolhaPagamentoTest | Unitário | 10 | 10 |
+| ColaboradorRepositorioTest | Integração | 17 | 17 |
 | CasosIntegracaoTest | Integração | 5 | 5 |
 | FolhaPagamentoIntegracaoTest | Integração | 7 | 7 |
 | MenuTest | Sistema | 13 | 13 |
 | CasosSistemaTest | Sistema | 11 | 11 |
-| **Total** | | **102** | **102** |
+| **Total** | | **110** | **110** |
 
-São 53 testes unitários, 25 de integração e 24 de sistema. Nenhum teste falhou, deu erro ou foi ignorado. Em 30/11/2026 eram 95; os 7 novos cobrem a comissão acima de 100% (regressão) e a folha individual.
+São 57 testes unitários, 29 de integração e 24 de sistema. Nenhum teste falhou, deu erro ou foi ignorado. Em 30/11/2026 eram 95. Os 15 novos cobrem a comissão acima de 100% (regressão), a folha individual, valores tão altos que estourariam o cálculo e falhas de acesso ao banco (arquivo que não é banco, banco fechado, gravação recusada e tipo desconhecido gravado no banco).
 
 ## 3. Cobertura por pacote
 
@@ -99,6 +99,7 @@ Os 26 itens da ERS não vêm todos do cliente. A tabela separa o que foi pedido 
 
 - O RF010 (resumo por tipo) vem do "Relatório Resumido" do T1, que o cliente deixou como extensão recomendada.
 - As decisões da equipe são: RN009 (percentual da comissão), RN010 (arredondamento em duas casas), RN011 (matrícula só inteira e maior que zero) e RN012 (quantidade produzida só inteira).
+- A RN010, a RN011 e a RN012 são mais restritivas do que o pedido do cliente e **ainda não foram validadas com ele**. Ficam como pendência para a próxima conversa com o cliente: se ele não concordar, a regra é retirada, como foi feito com o teto da RN009.
 - A RN009 foi revisada em 03/12/2026: antes limitava o percentual a 100; agora o percentual não tem limite máximo, como o cliente pede.
 - A medição de 30/11/2026 contou 26 de 26, mas o cliente pede folha individual e consolidada (escopo e critérios de aceitação do T1) e só a consolidada existia. A folha individual entrou em 03/12/2026 (opção 7, CT032), dentro do RF007.
 

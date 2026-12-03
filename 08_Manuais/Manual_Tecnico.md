@@ -113,3 +113,5 @@ Java com base no Google Java Style Guide, nomes em português sem acento, atribu
 - Valores em dinheiro usam `double`. O arredondamento em duas casas (RN010) é aplicado na **exibição**. Para um sistema real, o recomendado seria `BigDecimal`.
 - O banco é um arquivo local SQLite: não foi pensado para vários usuários ao mesmo tempo (fora do escopo, conforme o Documento de Visão).
 - Nome e matrícula não podem ser alterados depois do cadastro.
+- Como o percentual de comissão não tem limite, valores absurdamente altos poderiam dar um salário infinito. O método `validarSalarioFinal()` (`Colaborador`) recusa esses valores no construtor e nos `set`, mantendo o valor anterior, e a `FolhaPagamento` recusa um total da folha infinito.
+- A RN010, a RN011 e a RN012 foram decisões da equipe e ainda precisam ser validadas com o cliente.

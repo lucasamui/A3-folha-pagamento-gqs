@@ -154,6 +154,7 @@ Se a matrícula não estiver cadastrada, o sistema avisa **"Nenhum colaborador c
 | Problema | O que fazer |
 |---|---|
 | `'java' não é reconhecido como um comando` | Instale o Java 17 ou superior e abra um novo Prompt de Comando. |
+| "Valores muito altos: o salário final passa do limite..." | Os valores digitados são grandes demais para o cálculo. Confira se não sobrou algum dígito a mais. |
 | Acentos aparecem trocados por símbolos | Execute `chcp 65001` e depois `java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar folha-pagamento.jar`. |
 | "Matrícula já cadastrada" | A matrícula já existe. Use outra ou consulte o colaborador existente. |
 | "Valor inválido. Digite um número..." | Digite apenas números (vírgula ou ponto para centavos), sem letras nem símbolos. |
