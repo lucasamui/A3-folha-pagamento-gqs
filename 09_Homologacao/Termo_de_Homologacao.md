@@ -20,6 +20,19 @@ A homologação se baseia no seguinte:
 
 Os detalhes estão no Relatório Final de Qualidade (`10_Qualidade/Relatorio_Final_de_Qualidade.md`).
 
+## Atualização de 03/12/2026
+
+Este termo foi assinado para a versão de 30/11/2026. Depois da avaliação da A3, a equipe fez correções e testou de novo a versão atual da `main`:
+
+- o limite de 100% na comissão foi retirado, porque não vinha do cliente (RN009 revisada);
+- foi incluída a folha individual por matrícula (opção 7 do menu, CT032);
+- valores tão altos que estourariam o cálculo passaram a ser recusados;
+- foram incluídos testes de falha de acesso ao banco.
+
+Resultado da nova execução: 32 de 32 casos de teste aprovados e 110 testes automatizados passando, com 92,16% de cobertura das linhas. Não há defeito novo nem defeito crítico em aberto.
+
+Dos 26 requisitos da ERS, 22 vieram do cliente e 4 são regras da equipe (RN009 a RN012). A RN010, a RN011 e a RN012 ainda precisam ser validadas com o cliente.
+
 ## Resultado
 
 | | Situação |
