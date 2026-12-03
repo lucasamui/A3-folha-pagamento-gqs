@@ -60,10 +60,11 @@ class CasosUnitariosTest {
     }
 
     @Test
-    @DisplayName("CT010 - Recusar percentual acima de 100")
-    void ct010RecusarPercentualAcimaDe100() {
-        assertTrue(erroDe(() -> new ColaboradorComissionado(2, "Maria Santos", 2500, 10000, 150))
-                .contains("Percentual"));
+    @DisplayName("CT010 - Aceitar percentual acima de 100")
+    void ct010AceitarPercentualAcimaDe100() {
+        ColaboradorComissionado c = new ColaboradorComissionado(2, "Maria Santos", 1000, 2000, 150);
+        assertEquals(3000, c.getAdicional(), DELTA);
+        assertEquals(4000, c.calcularSalario(), DELTA);
     }
 
     @Test

@@ -45,7 +45,7 @@ Tabela única `colaborador` no arquivo `folha_pagamento.db`. A coluna `tipo` ind
 | `tipo` | TEXT | `PADRAO`, `COMISSIONADO` ou `PRODUCAO` | todos |
 | `salario_base` | REAL | Não negativo (RN003) | todos |
 | `valor_vendas` | REAL | Não negativo (RN004) | Comissionado |
-| `percentual_comissao` | REAL | De 0 a 100 (RN005, RN009) | Comissionado |
+| `percentual_comissao` | REAL | Não negativo, sem limite máximo (RN005, RN009) | Comissionado |
 | `quantidade_produzida` | INTEGER | Inteiro, não negativo (RN006, RN012) | Produção |
 | `valor_por_unidade` | REAL | Não negativo (RN007) | Produção |
 
@@ -64,10 +64,10 @@ O salário final **não** é gravado: é sempre calculado (RN008).
 │   └── ui/            Main, Menu
 └── src/test/java/
     ├── modelo/ servico/ repositorio/ ui/   testes por classe
-    └── casosdeteste/                       CasosUnitariosTest, CasosIntegracaoTest, CasosSistemaTest (CT001 a CT031)
+    └── casosdeteste/                       CasosUnitariosTest, CasosIntegracaoTest, CasosSistemaTest (CT001 a CT032)
 ```
 
-Os métodos de `ColaboradorRepositorio` seguem o Diagrama de Classes: `salvar`, `alterar`, `excluir`, `buscarPorMatricula` (devolve `null` se não existir), `listarTodos` e `existeMatricula`. `FolhaPagamento` oferece `gerarFolha()`, `calcularTotal()`, `calcularTotalPorTipo()` e `contarColaboradores()`. Ela também tem versões estáticas que recebem uma lista, usadas nos testes unitários sem banco.
+Os métodos de `ColaboradorRepositorio` seguem o Diagrama de Classes: `salvar`, `alterar`, `excluir`, `buscarPorMatricula` (devolve `null` se não existir), `listarTodos` e `existeMatricula`. `FolhaPagamento` oferece `gerarFolha()`, `calcularTotal()`, `calcularTotalPorTipo()`, `contarColaboradores()` e `formatarFolhaIndividual(matricula)`, que monta a folha de um colaborador só (opção 7 do menu). Ela também tem versões estáticas que recebem uma lista, usadas nos testes unitários sem banco.
 
 ## 5. Build e deploy
 
@@ -99,7 +99,7 @@ Declaradas no `pom.xml`: `sqlite-jdbc` (incluída no `.jar`) e `junit-jupiter` (
 
 ### 7.2 Alterar uma regra
 
-- Limite do percentual: constante `PERCENTUAL_MAXIMO` (`ColaboradorComissionado`).
+- Percentual de comissão: método `validarPercentual` (`ColaboradorComissionado`). Hoje só recusa valor negativo; o limite de 100 foi retirado em 03/12/2026 (RN009 revisada).
 - Mensagens de validação: nas classes de `modelo`.
 - Formato dos valores: classe `Moeda`.
 

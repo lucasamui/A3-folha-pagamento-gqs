@@ -30,6 +30,18 @@ class ColaboradorRepositorioTest {
     }
 
     @Test
+    void comissaoAcimaDe100EGravadaELidaDoBanco() {
+        try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
+            repo.salvar(new ColaboradorComissionado(1, "Ana Lima", 1000, 2000, 150));
+        }
+        try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
+            ColaboradorComissionado ana = (ColaboradorComissionado) repo.buscarPorMatricula(1);
+            assertEquals(150, ana.getPercentualComissao(), DELTA);
+            assertEquals(4000, ana.calcularSalario(), DELTA);
+        }
+    }
+
+    @Test
     void bancoNovoComecaVazio() {
         try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
             assertTrue(repo.listarTodos().isEmpty());

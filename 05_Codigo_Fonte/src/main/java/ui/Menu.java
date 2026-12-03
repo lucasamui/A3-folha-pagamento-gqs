@@ -32,6 +32,7 @@ public class Menu {
     private static final String OPCAO_EXCLUIR = "4";
     private static final String OPCAO_FOLHA = "5";
     private static final String OPCAO_RESUMO = "6";
+    private static final String OPCAO_FOLHA_INDIVIDUAL = "7";
     private static final String OPCAO_SAIR = "0";
 
     private static final int TIPO_PADRAO = 1;
@@ -98,6 +99,9 @@ public class Menu {
                         case OPCAO_RESUMO:
                             saida.println(folha.formatarResumo());
                             break;
+                        case OPCAO_FOLHA_INDIVIDUAL:
+                            folhaIndividual();
+                            break;
                         case OPCAO_SAIR:
                             continuar = false;
                             break;
@@ -122,6 +126,7 @@ public class Menu {
         saida.println(OPCAO_EXCLUIR + " - Excluir colaborador");
         saida.println(OPCAO_FOLHA + " - Gerar folha de pagamento");
         saida.println(OPCAO_RESUMO + " - Emitir resumo da folha");
+        saida.println(OPCAO_FOLHA_INDIVIDUAL + " - Emitir folha individual");
         saida.println(OPCAO_SAIR + " - Sair");
     }
 
@@ -232,6 +237,15 @@ public class Menu {
         }
         repositorio.excluir(matricula);
         saida.println("Colaborador excluído com sucesso.");
+    }
+
+    private void folhaIndividual() {
+        Integer matricula = converterInteiro(lerLinha("Matrícula do colaborador: "));
+        if (matricula == null) {
+            saida.println("Matrícula inválida.");
+            return;
+        }
+        saida.println(folha.formatarFolhaIndividual(matricula));
     }
 
     // ---------- leitura de dados ----------

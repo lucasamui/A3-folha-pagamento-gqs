@@ -21,7 +21,7 @@ import repositorio.ColaboradorRepositorio;
 import ui.Menu;
 
 /**
- * Casos de teste de nível sistema (CT001 a CT003, CT013, CT023 a CT026, CT029 e CT031) repetidos
+ * Casos de teste de nível sistema (CT001 a CT003, CT013, CT023 a CT026, CT029, CT031 e CT032) repetidos
  * de forma automática, digitando no menu. A execução manual, com prints, continua sendo a
  * evidência dos testes de aceitação.
  */
@@ -176,6 +176,24 @@ class CasosSistemaTest {
             assertTrue(saida.contains("FOLHA DE PAGAMENTO"));
             assertTrue(saida.contains("RESUMO DA FOLHA"));
             assertNull(repo.buscarPorMatricula(1));
+        }
+    }
+
+    @Test
+    @DisplayName("CT032 - Emitir folha individual por matrícula")
+    void ct032EmitirFolhaIndividual() {
+        try (ColaboradorRepositorio repo = abrir()) {
+            cadastrarMassaPadrao(repo);
+            String saida = digitar(repo, "7", "2", "7", "99", "0");
+            assertTrue(saida.contains("FOLHA INDIVIDUAL"));
+            assertTrue(saida.contains("Matrícula: 2"));
+            assertTrue(saida.contains("Nome: Maria Santos"));
+            assertTrue(saida.contains("Tipo: Comissionado"));
+            assertTrue(saida.contains("Salário base: R$ 2.500,00"));
+            assertTrue(saida.contains("Adicionais: R$ 500,00"));
+            assertTrue(saida.contains("Salário final: R$ 3.000,00"));
+            assertTrue(saida.contains("Nenhum colaborador cadastrado com a matrícula 99."));
+            assertTrue(!saida.contains("João Silva") && !saida.contains("Pedro Souza"));
         }
     }
 

@@ -2,7 +2,7 @@
 
 ## 1. Introdução
 
-O sistema permite cadastrar colaboradores de três tipos, consultar, alterar e excluir seus dados, gerar a folha de pagamento e emitir um resumo por tipo. Os dados ficam gravados em um arquivo e continuam disponíveis depois que o sistema é fechado.
+O sistema permite cadastrar colaboradores de três tipos, consultar, alterar e excluir seus dados, gerar a folha de pagamento, emitir a folha de um colaborador só e emitir um resumo por tipo. Os dados ficam gravados em um arquivo e continuam disponíveis depois que o sistema é fechado.
 
 | Tipo | Como o salário final é calculado |
 |---|---|
@@ -43,6 +43,7 @@ Ao abrir, o sistema mostra o menu principal. Digite o número da opção e press
 4 - Excluir colaborador
 5 - Gerar folha de pagamento
 6 - Emitir resumo da folha
+7 - Emitir folha individual
 0 - Sair
 ```
 
@@ -55,7 +56,7 @@ Ao abrir, o sistema mostra o menu principal. Digite o número da opção e press
 | Matrícula | Número inteiro maior que zero, sem letras. Não pode repetir. |
 | Nome | Obrigatório (não pode ficar vazio nem só com espaços). |
 | Valores em dinheiro | Use vírgula ou ponto para os centavos, sem separador de milhar. Exemplos: `2500`, `2500,50`, `4.5`. Não podem ser negativos. |
-| Percentual de comissão | De 0 a 100. O número 5 representa 5%. |
+| Percentual de comissão | Não pode ser negativo e não tem limite máximo. O número 5 representa 5% e 150 representa 150%. |
 | Quantidade produzida | Número inteiro (não aceita `10,5`). Não pode ser negativa. |
 
 Se algum valor for inválido, o sistema mostra uma mensagem explicando o problema. Quando o campo é numérico, o sistema pede o valor de novo; nos demais casos volta ao menu. Nada é gravado com dados inválidos e o sistema não fecha por causa de um erro de digitação.
@@ -129,6 +130,24 @@ TOTAL GERAL: R$ 7.675,00
 Os valores em dinheiro aparecem em reais, arredondados em duas casas decimais.
 
 ![Resumo da folha](../04_Testes/Evidencias/07_CT026_resumo.png)
+
+### 5.3 Folha individual (opção 7)
+
+Mostra a folha de um colaborador só. Digite a matrícula e o sistema mostra matrícula, nome, tipo, salário base, adicionais e salário final.
+
+```
+===== FOLHA INDIVIDUAL =====
+Matrícula: 2
+Nome: Maria Santos
+Tipo: Comissionado
+Salário base: R$ 2.500,00
+Adicionais: R$ 500,00
+Salário final: R$ 3.000,00
+```
+
+Se a matrícula não estiver cadastrada, o sistema avisa **"Nenhum colaborador cadastrado com a matrícula 99."** (com o número digitado). Se for digitado algo que não é número, avisa **"Matrícula inválida."** e volta ao menu.
+
+![Folha individual](../04_Testes/Evidencias/11_CT032_folha_individual.png)
 
 ## 6. Solução de problemas
 
