@@ -1,6 +1,6 @@
 # Execução dos Casos de Teste e Testes de Aceitação
 
-Este documento acompanha os 31 casos de teste (CT001 a CT031). Para cada um há o cenário, o resultado esperado e o teste automatizado equivalente. As colunas **Resultado obtido** e **Situação** devem ser preenchidas depois da execução.
+Este documento acompanha os 32 casos de teste (CT001 a CT032). Para cada um há o cenário, o resultado esperado e o teste automatizado equivalente. As colunas **Resultado obtido** e **Situação** devem ser preenchidas depois da execução.
 
 ## Como executar
 
@@ -15,7 +15,8 @@ Dica: o banco do sistema (`folha_pagamento.db`) mantém os dados entre as execu�
 - A matrícula `001` é um número inteiro e aparece como `1`.
 - No CT013, a letra `A` no menu mostra "Opção inválida"; nos campos numéricos aparece "Valor inválido. Digite um número…".
 - No CT031, a mensagem é "Valor inválido. Digite um número inteiro."
-- Nos CT009 e CT010, a mensagem começa com "Percentual de comissão inválido".
+- No CT009, a mensagem começa com "Percentual de comissão inválido".
+- No CT010, o percentual acima de 100 passou a ser aceito em 03/12/2026 (RN009 revisada depois da avaliação da A3).
 - No cadastro, a matrícula repetida é avisada logo depois de digitada (CT004 no sistema).
 
 ## Diferenças entre os documentos (para corrigir)
@@ -26,6 +27,8 @@ Dica: o banco do sistema (`folha_pagamento.db`) mantém os dados entre as execu�
 ## Casos de teste
 
 Execução automática em 30/11/2026 pelo GitHub Actions: 95 testes JUnit rodados, nenhuma falha, cobertura de linhas de 86,7%. Os relatórios estão em `Relatorios_Execucao/`. Execução manual pelo menu em 30/11/2026, com o `.jar` gerado; os prints ficam em `Evidencias/`.
+
+Reexecução em 03/12/2026, depois das correções pedidas na avaliação da A3 (fim do teto de 100% na comissão e folha individual por matrícula): 102 testes JUnit, nenhuma falha. O CT010 mudou de resultado esperado e o CT032 foi incluído.
 
 | CT | Requisito | Nível | Cenário | Resultado esperado | Teste automatizado | Resultado obtido | Situação |
 |---|---|---|---|---|---|---|---|
@@ -38,7 +41,7 @@ Execução automática em 30/11/2026 pelo GitHub Actions: 95 testes JUnit rodado
 | CT007 | RN003 | Unitário | Criar ColaboradorPadrao com base -100. | Criação recusada; erro de salário base negativo. | CasosUnitariosTest.ct007RecusarSalarioBaseNegativo | Conforme o esperado | Aprovado |
 | CT008 | RN004 | Unitário | Criar Comissionado com vendas -500. | Criação recusada; erro de vendas negativas. | CasosUnitariosTest.ct008RecusarVendasNegativas | Conforme o esperado | Aprovado |
 | CT009 | RN005 | Unitário | Criar Comissionado com percentual -5. | Criação recusada; erro de percentual inválido. | CasosUnitariosTest.ct009RecusarPercentualNegativo | Conforme o esperado | Aprovado |
-| CT010 | RN009 | Unitário | Criar Comissionado com percentual 150. | Criação recusada; erro de percentual inválido. | CasosUnitariosTest.ct010RecusarPercentualAcimaDe100 | Conforme o esperado | Aprovado |
+| CT010 | RN009 | Unitário | Criar Comissionado com base 1000, vendas 2000 e percentual 150. | Criação aceita; adicional R$ 3.000,00 e salário final R$ 4.000,00. (Até 30/11/2026 o esperado era a recusa; mudou com a revisão da RN009.) | CasosUnitariosTest.ct010AceitarPercentualAcimaDe100 | Conforme o esperado (03/12/2026) | Aprovado |
 | CT011 | RN006 | Unitário | Criar Produção com quantidade -10. | Criação recusada; erro de quantidade negativa. | CasosUnitariosTest.ct011RecusarQuantidadeNegativa | Conforme o esperado | Aprovado |
 | CT012 | RN007 | Unitário | Criar Produção com valor por unidade -2. | Criação recusada; erro de valor por unidade negativo. | CasosUnitariosTest.ct012RecusarValorPorUnidadeNegativo | Conforme o esperado | Aprovado |
 | CT013 | RNF002, RN011 | Sistema | Digitar `A` no menu; `12A` na matrícula; `abc` no salário base (matrícula 4, Ana Lima). | Em cada campo, mensagem de valor inválido e pede de novo, sem fechar. | CasosSistemaTest.ct013DigitarLetrasEmCampoNumerico | Conforme o esperado; prints `Evidencias/08_CT013_opcao_invalida.png` e `Evidencias/08b_CT013_matricula_e_salario_invalidos.png` | Aprovado |
@@ -60,12 +63,13 @@ Execução automática em 30/11/2026 pelo GitHub Actions: 95 testes JUnit rodado
 | CT029 | RNF001 | Sistema | Cadastrar, consultar, alterar e excluir um colaborador; gerar folha e resumo, tudo pelo menu. | Todas as tarefas pelas opções numeradas, cada uma com mensagem de sucesso ou erro. | CasosSistemaTest.ct029UsarOSistemaPeloMenu | Conforme o esperado; print `Evidencias/10_CT029_alterar_excluir.png` | Aprovado |
 | CT030 | RN011 | Unitário | Criar ColaboradorPadrao com matrícula 0 e com matrícula -5. | As duas criações são recusadas (matrícula inválida). | CasosUnitariosTest.ct030RecusarMatriculaZeroOuNegativa | Conforme o esperado | Aprovado |
 | CT031 | RN012 | Sistema | Cadastrar Produção (5, Carlos Dias, base 2000) e digitar 10,5 na quantidade. | Mensagem de que deve ser número inteiro e pede de novo, sem fechar. | CasosSistemaTest.ct031RecusarQuantidadeComCasasDecimais | Conforme o esperado; print `Evidencias/09_CT031_quantidade_decimal.png` | Aprovado |
+| CT032 | RF007 | Sistema | Cadastrar a massa e escolher a opção 7 com a matrícula 2; depois com a matrícula 99. | Mostra só a Maria Santos: matrícula 2, tipo Comissionado, base R$ 2.500,00, adicionais R$ 500,00 e final R$ 3.000,00. Para 99, mostra "Nenhum colaborador cadastrado com a matrícula 99." | CasosSistemaTest.ct032EmitirFolhaIndividual | Conforme o esperado (03/12/2026); print `Evidencias/11_CT032_folha_individual.png` | Aprovado |
 
 ## Resumo (para o Relatório de Testes)
 
 | Indicador | Quantidade |
 |---|---|
-| Planejados | 31 |
-| Executados | 31 |
-| Aprovados | 31 |
+| Planejados | 32 |
+| Executados | 32 |
+| Aprovados | 32 |
 | Reprovados | 0 |
