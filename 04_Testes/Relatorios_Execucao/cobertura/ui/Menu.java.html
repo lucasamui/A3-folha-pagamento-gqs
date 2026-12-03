@@ -32,6 +32,7 @@ public class Menu {
     private static final String OPCAO_EXCLUIR = &quot;4&quot;;
     private static final String OPCAO_FOLHA = &quot;5&quot;;
     private static final String OPCAO_RESUMO = &quot;6&quot;;
+    private static final String OPCAO_FOLHA_INDIVIDUAL = &quot;7&quot;;
     private static final String OPCAO_SAIR = &quot;0&quot;;
 
     private static final int TIPO_PADRAO = 1;
@@ -53,8 +54,8 @@ public class Menu {
      * @param out destino das mensagens
      */
     public Menu(ColaboradorRepositorio repositorio, InputStream in, PrintStream out) {
-<span class="fc" id="L56">        this(repositorio, in, out, StandardCharsets.UTF_8);</span>
-<span class="fc" id="L57">    }</span>
+<span class="fc" id="L57">        this(repositorio, in, out, StandardCharsets.UTF_8);</span>
+<span class="fc" id="L58">    }</span>
 
     /**
      * Cria o menu lendo as digitações com o conjunto de caracteres informado.
@@ -63,249 +64,262 @@ public class Menu {
      * @param out destino das mensagens
      * @param charset conjunto de caracteres usado para ler as digitações (acentos)
      */
-<span class="fc" id="L66">    public Menu(ColaboradorRepositorio repositorio, InputStream in, PrintStream out, Charset charset) {</span>
-<span class="fc" id="L67">        this.repositorio = repositorio;</span>
-<span class="fc" id="L68">        this.folha = new FolhaPagamento(repositorio);</span>
-<span class="fc" id="L69">        this.entrada = new Scanner(in, charset);</span>
-<span class="fc" id="L70">        this.saida = out;</span>
-<span class="fc" id="L71">    }</span>
+<span class="fc" id="L67">    public Menu(ColaboradorRepositorio repositorio, InputStream in, PrintStream out, Charset charset) {</span>
+<span class="fc" id="L68">        this.repositorio = repositorio;</span>
+<span class="fc" id="L69">        this.folha = new FolhaPagamento(repositorio);</span>
+<span class="fc" id="L70">        this.entrada = new Scanner(in, charset);</span>
+<span class="fc" id="L71">        this.saida = out;</span>
+<span class="fc" id="L72">    }</span>
 
     /** Executa o menu até o usuário escolher sair ou a entrada acabar. */
     public void executar() {
-<span class="fc" id="L75">        saida.println(&quot;===== SISTEMA DE FOLHA DE PAGAMENTO =====&quot;);</span>
+<span class="fc" id="L76">        saida.println(&quot;===== SISTEMA DE FOLHA DE PAGAMENTO =====&quot;);</span>
         try {
-<span class="fc" id="L77">            boolean continuar = true;</span>
-<span class="fc bfc" id="L78" title="All 2 branches covered.">            while (continuar) {</span>
-<span class="fc" id="L79">                mostrarMenu();</span>
-<span class="fc" id="L80">                String opcao = lerLinha(&quot;Opção: &quot;);</span>
+<span class="fc" id="L78">            boolean continuar = true;</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">            while (continuar) {</span>
+<span class="fc" id="L80">                mostrarMenu();</span>
+<span class="fc" id="L81">                String opcao = lerLinha(&quot;Opção: &quot;);</span>
                 try {
-<span class="fc bfc" id="L82" title="All 8 branches covered.">                    switch (opcao) {</span>
+<span class="fc bfc" id="L83" title="All 9 branches covered.">                    switch (opcao) {</span>
                         case OPCAO_CADASTRAR:
-<span class="fc" id="L84">                            cadastrar();</span>
-<span class="fc" id="L85">                            break;</span>
+<span class="fc" id="L85">                            cadastrar();</span>
+<span class="fc" id="L86">                            break;</span>
                         case OPCAO_CONSULTAR:
-<span class="fc" id="L87">                            consultar();</span>
-<span class="fc" id="L88">                            break;</span>
+<span class="fc" id="L88">                            consultar();</span>
+<span class="fc" id="L89">                            break;</span>
                         case OPCAO_ALTERAR:
-<span class="fc" id="L90">                            alterar();</span>
-<span class="fc" id="L91">                            break;</span>
+<span class="fc" id="L91">                            alterar();</span>
+<span class="fc" id="L92">                            break;</span>
                         case OPCAO_EXCLUIR:
-<span class="fc" id="L93">                            excluir();</span>
-<span class="fc" id="L94">                            break;</span>
+<span class="fc" id="L94">                            excluir();</span>
+<span class="fc" id="L95">                            break;</span>
                         case OPCAO_FOLHA:
-<span class="fc" id="L96">                            saida.println(folha.formatarFolha());</span>
-<span class="fc" id="L97">                            break;</span>
+<span class="fc" id="L97">                            saida.println(folha.formatarFolha());</span>
+<span class="fc" id="L98">                            break;</span>
                         case OPCAO_RESUMO:
-<span class="fc" id="L99">                            saida.println(folha.formatarResumo());</span>
-<span class="fc" id="L100">                            break;</span>
+<span class="fc" id="L100">                            saida.println(folha.formatarResumo());</span>
+<span class="fc" id="L101">                            break;</span>
+                        case OPCAO_FOLHA_INDIVIDUAL:
+<span class="fc" id="L103">                            folhaIndividual();</span>
+<span class="fc" id="L104">                            break;</span>
                         case OPCAO_SAIR:
-<span class="fc" id="L102">                            continuar = false;</span>
-<span class="fc" id="L103">                            break;</span>
+<span class="fc" id="L106">                            continuar = false;</span>
+<span class="fc" id="L107">                            break;</span>
                         default:
-<span class="fc" id="L105">                            saida.println(&quot;Opção inválida. Escolha um número do menu.&quot;);</span>
+<span class="fc" id="L109">                            saida.println(&quot;Opção inválida. Escolha um número do menu.&quot;);</span>
                     }
-<span class="fc" id="L107">                } catch (IllegalArgumentException | RepositorioException e) {</span>
-<span class="fc" id="L108">                    saida.println(&quot;Erro: &quot; + e.getMessage());</span>
-<span class="fc" id="L109">                }</span>
-<span class="fc" id="L110">            }</span>
-<span class="fc" id="L111">            saida.println(&quot;Sistema encerrado.&quot;);</span>
-<span class="fc" id="L112">        } catch (NoSuchElementException e) {</span>
-<span class="fc" id="L113">            saida.println(&quot;Entrada encerrada. Sistema finalizado.&quot;);</span>
-<span class="fc" id="L114">        }</span>
-<span class="fc" id="L115">    }</span>
+<span class="fc" id="L111">                } catch (IllegalArgumentException | RepositorioException e) {</span>
+<span class="fc" id="L112">                    saida.println(&quot;Erro: &quot; + e.getMessage());</span>
+<span class="fc" id="L113">                }</span>
+<span class="fc" id="L114">            }</span>
+<span class="fc" id="L115">            saida.println(&quot;Sistema encerrado.&quot;);</span>
+<span class="fc" id="L116">        } catch (NoSuchElementException e) {</span>
+<span class="fc" id="L117">            saida.println(&quot;Entrada encerrada. Sistema finalizado.&quot;);</span>
+<span class="fc" id="L118">        }</span>
+<span class="fc" id="L119">    }</span>
 
     private void mostrarMenu() {
-<span class="fc" id="L118">        saida.println();</span>
-<span class="fc" id="L119">        saida.println(OPCAO_CADASTRAR + &quot; - Cadastrar colaborador&quot;);</span>
-<span class="fc" id="L120">        saida.println(OPCAO_CONSULTAR + &quot; - Consultar colaboradores&quot;);</span>
-<span class="fc" id="L121">        saida.println(OPCAO_ALTERAR + &quot; - Alterar colaborador&quot;);</span>
-<span class="fc" id="L122">        saida.println(OPCAO_EXCLUIR + &quot; - Excluir colaborador&quot;);</span>
-<span class="fc" id="L123">        saida.println(OPCAO_FOLHA + &quot; - Gerar folha de pagamento&quot;);</span>
-<span class="fc" id="L124">        saida.println(OPCAO_RESUMO + &quot; - Emitir resumo da folha&quot;);</span>
-<span class="fc" id="L125">        saida.println(OPCAO_SAIR + &quot; - Sair&quot;);</span>
-<span class="fc" id="L126">    }</span>
+<span class="fc" id="L122">        saida.println();</span>
+<span class="fc" id="L123">        saida.println(OPCAO_CADASTRAR + &quot; - Cadastrar colaborador&quot;);</span>
+<span class="fc" id="L124">        saida.println(OPCAO_CONSULTAR + &quot; - Consultar colaboradores&quot;);</span>
+<span class="fc" id="L125">        saida.println(OPCAO_ALTERAR + &quot; - Alterar colaborador&quot;);</span>
+<span class="fc" id="L126">        saida.println(OPCAO_EXCLUIR + &quot; - Excluir colaborador&quot;);</span>
+<span class="fc" id="L127">        saida.println(OPCAO_FOLHA + &quot; - Gerar folha de pagamento&quot;);</span>
+<span class="fc" id="L128">        saida.println(OPCAO_RESUMO + &quot; - Emitir resumo da folha&quot;);</span>
+<span class="fc" id="L129">        saida.println(OPCAO_FOLHA_INDIVIDUAL + &quot; - Emitir folha individual&quot;);</span>
+<span class="fc" id="L130">        saida.println(OPCAO_SAIR + &quot; - Sair&quot;);</span>
+<span class="fc" id="L131">    }</span>
 
     private void cadastrar() {
-<span class="fc" id="L129">        saida.println(&quot;Tipos: &quot; + TIPO_PADRAO + &quot; - Padrão | &quot; + TIPO_COMISSIONADO</span>
+<span class="fc" id="L134">        saida.println(&quot;Tipos: &quot; + TIPO_PADRAO + &quot; - Padrão | &quot; + TIPO_COMISSIONADO</span>
                 + &quot; - Comissionado | &quot; + TIPO_PRODUCAO + &quot; - Produção&quot;);
-<span class="fc" id="L131">        int tipo = lerInteiro(&quot;Tipo: &quot;);</span>
-<span class="pc bpc" id="L132" title="1 of 4 branches missed.">        if (tipo &lt; TIPO_PADRAO || tipo &gt; TIPO_PRODUCAO) {</span>
-<span class="fc" id="L133">            throw new IllegalArgumentException(&quot;Tipo inválido. Escolha 1, 2 ou 3.&quot;);</span>
+<span class="fc" id="L136">        int tipo = lerInteiro(&quot;Tipo: &quot;);</span>
+<span class="pc bpc" id="L137" title="1 of 4 branches missed.">        if (tipo &lt; TIPO_PADRAO || tipo &gt; TIPO_PRODUCAO) {</span>
+<span class="fc" id="L138">            throw new IllegalArgumentException(&quot;Tipo inválido. Escolha 1, 2 ou 3.&quot;);</span>
         }
 
-<span class="fc" id="L136">        int matricula = lerInteiro(&quot;Matrícula: &quot;);</span>
-<span class="fc bfc" id="L137" title="All 2 branches covered.">        if (repositorio.existeMatricula(matricula)) {</span>
-<span class="fc" id="L138">            throw new IllegalArgumentException(&quot;Matrícula já cadastrada: &quot; + matricula + &quot;.&quot;);</span>
+<span class="fc" id="L141">        int matricula = lerInteiro(&quot;Matrícula: &quot;);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">        if (repositorio.existeMatricula(matricula)) {</span>
+<span class="fc" id="L143">            throw new IllegalArgumentException(&quot;Matrícula já cadastrada: &quot; + matricula + &quot;.&quot;);</span>
         }
 
-<span class="fc" id="L141">        String nome = lerLinha(&quot;Nome: &quot;);</span>
-<span class="fc" id="L142">        double base = lerDecimal(&quot;Salário base: &quot;);</span>
+<span class="fc" id="L146">        String nome = lerLinha(&quot;Nome: &quot;);</span>
+<span class="fc" id="L147">        double base = lerDecimal(&quot;Salário base: &quot;);</span>
 
         Colaborador colaborador;
-<span class="pc bpc" id="L145" title="1 of 4 branches missed.">        switch (tipo) {</span>
+<span class="pc bpc" id="L150" title="1 of 4 branches missed.">        switch (tipo) {</span>
             case TIPO_PADRAO:
-<span class="fc" id="L147">                colaborador = new ColaboradorPadrao(matricula, nome, base);</span>
-<span class="fc" id="L148">                break;</span>
-            case TIPO_COMISSIONADO: {
-<span class="fc" id="L150">                double vendas = lerDecimal(&quot;Valor das vendas: &quot;);</span>
-<span class="fc" id="L151">                double percentual = lerDecimal(&quot;Percentual de comissão (%): &quot;);</span>
-<span class="fc" id="L152">                colaborador = new ColaboradorComissionado(matricula, nome, base, vendas, percentual);</span>
+<span class="fc" id="L152">                colaborador = new ColaboradorPadrao(matricula, nome, base);</span>
 <span class="fc" id="L153">                break;</span>
+            case TIPO_COMISSIONADO: {
+<span class="fc" id="L155">                double vendas = lerDecimal(&quot;Valor das vendas: &quot;);</span>
+<span class="fc" id="L156">                double percentual = lerDecimal(&quot;Percentual de comissão (%): &quot;);</span>
+<span class="fc" id="L157">                colaborador = new ColaboradorComissionado(matricula, nome, base, vendas, percentual);</span>
+<span class="fc" id="L158">                break;</span>
             }
             case TIPO_PRODUCAO: {
-<span class="fc" id="L156">                int quantidade = lerInteiro(&quot;Quantidade produzida: &quot;);</span>
-<span class="fc" id="L157">                double valorUnidade = lerDecimal(&quot;Valor por unidade: &quot;);</span>
-<span class="fc" id="L158">                colaborador = new ColaboradorProducao(matricula, nome, base, quantidade, valorUnidade);</span>
-<span class="fc" id="L159">                break;</span>
+<span class="fc" id="L161">                int quantidade = lerInteiro(&quot;Quantidade produzida: &quot;);</span>
+<span class="fc" id="L162">                double valorUnidade = lerDecimal(&quot;Valor por unidade: &quot;);</span>
+<span class="fc" id="L163">                colaborador = new ColaboradorProducao(matricula, nome, base, quantidade, valorUnidade);</span>
+<span class="fc" id="L164">                break;</span>
             }
             default:
-<span class="nc" id="L162">                throw new IllegalArgumentException(&quot;Tipo inválido. Escolha 1, 2 ou 3.&quot;);</span>
+<span class="nc" id="L167">                throw new IllegalArgumentException(&quot;Tipo inválido. Escolha 1, 2 ou 3.&quot;);</span>
         }
 
-<span class="fc" id="L165">        repositorio.salvar(colaborador);</span>
-<span class="fc" id="L166">        saida.println(&quot;Colaborador cadastrado com sucesso.&quot;);</span>
-<span class="fc" id="L167">    }</span>
+<span class="fc" id="L170">        repositorio.salvar(colaborador);</span>
+<span class="fc" id="L171">        saida.println(&quot;Colaborador cadastrado com sucesso.&quot;);</span>
+<span class="fc" id="L172">    }</span>
 
     private void consultar() {
-<span class="fc" id="L170">        String texto = lerLinha(&quot;Matrícula (ENTER para listar todos): &quot;);</span>
+<span class="fc" id="L175">        String texto = lerLinha(&quot;Matrícula (ENTER para listar todos): &quot;);</span>
 
-<span class="fc bfc" id="L172" title="All 2 branches covered.">        if (texto.isEmpty()) {</span>
-<span class="fc" id="L173">            List&lt;Colaborador&gt; todos = repositorio.listarTodos();</span>
-<span class="fc bfc" id="L174" title="All 2 branches covered.">            if (todos.isEmpty()) {</span>
-<span class="fc" id="L175">                saida.println(SEM_COLABORADORES);</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">        if (texto.isEmpty()) {</span>
+<span class="fc" id="L178">            List&lt;Colaborador&gt; todos = repositorio.listarTodos();</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">            if (todos.isEmpty()) {</span>
+<span class="fc" id="L180">                saida.println(SEM_COLABORADORES);</span>
             }
-<span class="fc bfc" id="L177" title="All 2 branches covered.">            for (Colaborador c : todos) {</span>
-<span class="fc" id="L178">                saida.println(c);</span>
-<span class="fc" id="L179">            }</span>
-<span class="fc" id="L180">            return;</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">            for (Colaborador c : todos) {</span>
+<span class="fc" id="L183">                saida.println(c);</span>
+<span class="fc" id="L184">            }</span>
+<span class="fc" id="L185">            return;</span>
         }
 
-<span class="fc" id="L183">        Integer matricula = converterInteiro(texto);</span>
-<span class="fc bfc" id="L184" title="All 2 branches covered.">        if (matricula == null) {</span>
-<span class="fc" id="L185">            saida.println(&quot;Matrícula inválida.&quot;);</span>
-<span class="fc" id="L186">            return;</span>
+<span class="fc" id="L188">        Integer matricula = converterInteiro(texto);</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">        if (matricula == null) {</span>
+<span class="fc" id="L190">            saida.println(&quot;Matrícula inválida.&quot;);</span>
+<span class="fc" id="L191">            return;</span>
         }
 
-<span class="fc" id="L189">        Colaborador encontrado = repositorio.buscarPorMatricula(matricula);</span>
-<span class="fc bfc" id="L190" title="All 2 branches covered.">        if (encontrado == null) {</span>
-<span class="fc" id="L191">            saida.println(NAO_ENCONTRADO);</span>
+<span class="fc" id="L194">        Colaborador encontrado = repositorio.buscarPorMatricula(matricula);</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">        if (encontrado == null) {</span>
+<span class="fc" id="L196">            saida.println(NAO_ENCONTRADO);</span>
         } else {
-<span class="fc" id="L193">            saida.println(encontrado);</span>
+<span class="fc" id="L198">            saida.println(encontrado);</span>
         }
-<span class="fc" id="L195">    }</span>
+<span class="fc" id="L200">    }</span>
 
     private void alterar() {
-<span class="fc" id="L198">        int matricula = lerInteiro(&quot;Matrícula do colaborador: &quot;);</span>
-<span class="fc" id="L199">        Colaborador c = repositorio.buscarPorMatricula(matricula);</span>
-<span class="fc bfc" id="L200" title="All 2 branches covered.">        if (c == null) {</span>
-<span class="fc" id="L201">            saida.println(NAO_ENCONTRADO);</span>
-<span class="fc" id="L202">            return;</span>
+<span class="fc" id="L203">        int matricula = lerInteiro(&quot;Matrícula do colaborador: &quot;);</span>
+<span class="fc" id="L204">        Colaborador c = repositorio.buscarPorMatricula(matricula);</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">        if (c == null) {</span>
+<span class="fc" id="L206">            saida.println(NAO_ENCONTRADO);</span>
+<span class="fc" id="L207">            return;</span>
         }
 
-<span class="fc" id="L205">        saida.println(c);</span>
-<span class="fc" id="L206">        saida.println(&quot;Pressione ENTER para manter o valor atual.&quot;);</span>
+<span class="fc" id="L210">        saida.println(c);</span>
+<span class="fc" id="L211">        saida.println(&quot;Pressione ENTER para manter o valor atual.&quot;);</span>
 
-<span class="fc" id="L208">        c.setSalarioBase(lerDecimalOpcional(&quot;Salário base&quot;, c.getSalarioBase()));</span>
+<span class="fc" id="L213">        c.setSalarioBase(lerDecimalOpcional(&quot;Salário base&quot;, c.getSalarioBase()));</span>
 
-<span class="fc bfc" id="L210" title="All 2 branches covered.">        if (c instanceof ColaboradorComissionado) {</span>
-<span class="fc" id="L211">            ColaboradorComissionado cc = (ColaboradorComissionado) c;</span>
-<span class="fc" id="L212">            cc.setValorVendas(lerDecimalOpcional(&quot;Valor das vendas&quot;, cc.getValorVendas()));</span>
-<span class="fc" id="L213">            cc.setPercentualComissao(lerDecimalOpcional(</span>
-<span class="fc" id="L214">                    &quot;Percentual de comissão (%)&quot;, cc.getPercentualComissao()));</span>
-<span class="pc bpc" id="L215" title="1 of 2 branches missed.">        } else if (c instanceof ColaboradorProducao) {</span>
-<span class="nc" id="L216">            ColaboradorProducao cp = (ColaboradorProducao) c;</span>
-<span class="nc" id="L217">            cp.setQuantidadeProduzida(lerInteiroOpcional(</span>
-<span class="nc" id="L218">                    &quot;Quantidade produzida&quot;, cp.getQuantidadeProduzida()));</span>
-<span class="nc" id="L219">            cp.setValorPorUnidade(lerDecimalOpcional(&quot;Valor por unidade&quot;, cp.getValorPorUnidade()));</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">        if (c instanceof ColaboradorComissionado) {</span>
+<span class="fc" id="L216">            ColaboradorComissionado cc = (ColaboradorComissionado) c;</span>
+<span class="fc" id="L217">            cc.setValorVendas(lerDecimalOpcional(&quot;Valor das vendas&quot;, cc.getValorVendas()));</span>
+<span class="fc" id="L218">            cc.setPercentualComissao(lerDecimalOpcional(</span>
+<span class="fc" id="L219">                    &quot;Percentual de comissão (%)&quot;, cc.getPercentualComissao()));</span>
+<span class="pc bpc" id="L220" title="1 of 2 branches missed.">        } else if (c instanceof ColaboradorProducao) {</span>
+<span class="nc" id="L221">            ColaboradorProducao cp = (ColaboradorProducao) c;</span>
+<span class="nc" id="L222">            cp.setQuantidadeProduzida(lerInteiroOpcional(</span>
+<span class="nc" id="L223">                    &quot;Quantidade produzida&quot;, cp.getQuantidadeProduzida()));</span>
+<span class="nc" id="L224">            cp.setValorPorUnidade(lerDecimalOpcional(&quot;Valor por unidade&quot;, cp.getValorPorUnidade()));</span>
         }
 
-<span class="fc" id="L222">        repositorio.alterar(c);</span>
-<span class="fc" id="L223">        saida.println(&quot;Colaborador alterado com sucesso.&quot;);</span>
-<span class="fc" id="L224">        saida.println(c);</span>
-<span class="fc" id="L225">    }</span>
+<span class="fc" id="L227">        repositorio.alterar(c);</span>
+<span class="fc" id="L228">        saida.println(&quot;Colaborador alterado com sucesso.&quot;);</span>
+<span class="fc" id="L229">        saida.println(c);</span>
+<span class="fc" id="L230">    }</span>
 
     private void excluir() {
-<span class="fc" id="L228">        int matricula = lerInteiro(&quot;Matrícula do colaborador: &quot;);</span>
-<span class="fc bfc" id="L229" title="All 2 branches covered.">        if (!repositorio.existeMatricula(matricula)) {</span>
-<span class="fc" id="L230">            saida.println(NAO_ENCONTRADO);</span>
-<span class="fc" id="L231">            return;</span>
+<span class="fc" id="L233">        int matricula = lerInteiro(&quot;Matrícula do colaborador: &quot;);</span>
+<span class="fc bfc" id="L234" title="All 2 branches covered.">        if (!repositorio.existeMatricula(matricula)) {</span>
+<span class="fc" id="L235">            saida.println(NAO_ENCONTRADO);</span>
+<span class="fc" id="L236">            return;</span>
         }
-<span class="fc" id="L233">        repositorio.excluir(matricula);</span>
-<span class="fc" id="L234">        saida.println(&quot;Colaborador excluído com sucesso.&quot;);</span>
-<span class="fc" id="L235">    }</span>
+<span class="fc" id="L238">        repositorio.excluir(matricula);</span>
+<span class="fc" id="L239">        saida.println(&quot;Colaborador excluído com sucesso.&quot;);</span>
+<span class="fc" id="L240">    }</span>
+
+    private void folhaIndividual() {
+<span class="fc" id="L243">        Integer matricula = converterInteiro(lerLinha(&quot;Matrícula do colaborador: &quot;));</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">        if (matricula == null) {</span>
+<span class="fc" id="L245">            saida.println(&quot;Matrícula inválida.&quot;);</span>
+<span class="fc" id="L246">            return;</span>
+        }
+<span class="fc" id="L248">        saida.println(folha.formatarFolhaIndividual(matricula));</span>
+<span class="fc" id="L249">    }</span>
 
     // ---------- leitura de dados ----------
 
     private String lerLinha(String prompt) {
-<span class="fc" id="L240">        saida.print(prompt);</span>
-<span class="fc" id="L241">        return entrada.nextLine().trim();</span>
+<span class="fc" id="L254">        saida.print(prompt);</span>
+<span class="fc" id="L255">        return entrada.nextLine().trim();</span>
     }
 
     private int lerInteiro(String prompt) {
         while (true) {
-<span class="fc" id="L246">            Integer valor = converterInteiro(lerLinha(prompt));</span>
-<span class="fc bfc" id="L247" title="All 2 branches covered.">            if (valor != null) {</span>
-<span class="fc" id="L248">                return valor;</span>
+<span class="fc" id="L260">            Integer valor = converterInteiro(lerLinha(prompt));</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">            if (valor != null) {</span>
+<span class="fc" id="L262">                return valor;</span>
             }
-<span class="fc" id="L250">            saida.println(&quot;Valor inválido. Digite um número inteiro.&quot;);</span>
-<span class="fc" id="L251">        }</span>
+<span class="fc" id="L264">            saida.println(&quot;Valor inválido. Digite um número inteiro.&quot;);</span>
+<span class="fc" id="L265">        }</span>
     }
 
     private double lerDecimal(String prompt) {
         while (true) {
-<span class="fc" id="L256">            Double valor = converterDecimal(lerLinha(prompt));</span>
-<span class="fc bfc" id="L257" title="All 2 branches covered.">            if (valor != null) {</span>
-<span class="fc" id="L258">                return valor;</span>
+<span class="fc" id="L270">            Double valor = converterDecimal(lerLinha(prompt));</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">            if (valor != null) {</span>
+<span class="fc" id="L272">                return valor;</span>
             }
-<span class="fc" id="L260">            saida.println(&quot;Valor inválido. Digite um número (ex.: 2500,50).&quot;);</span>
-<span class="fc" id="L261">        }</span>
+<span class="fc" id="L274">            saida.println(&quot;Valor inválido. Digite um número (ex.: 2500,50).&quot;);</span>
+<span class="fc" id="L275">        }</span>
     }
 
     private int lerInteiroOpcional(String rotulo, int atual) {
         while (true) {
-<span class="nc" id="L266">            String texto = lerLinha(rotulo + &quot; [&quot; + atual + &quot;]: &quot;);</span>
-<span class="nc bnc" id="L267" title="All 2 branches missed.">            if (texto.isEmpty()) {</span>
-<span class="nc" id="L268">                return atual;</span>
+<span class="nc" id="L280">            String texto = lerLinha(rotulo + &quot; [&quot; + atual + &quot;]: &quot;);</span>
+<span class="nc bnc" id="L281" title="All 2 branches missed.">            if (texto.isEmpty()) {</span>
+<span class="nc" id="L282">                return atual;</span>
             }
-<span class="nc" id="L270">            Integer valor = converterInteiro(texto);</span>
-<span class="nc bnc" id="L271" title="All 2 branches missed.">            if (valor != null) {</span>
-<span class="nc" id="L272">                return valor;</span>
+<span class="nc" id="L284">            Integer valor = converterInteiro(texto);</span>
+<span class="nc bnc" id="L285" title="All 2 branches missed.">            if (valor != null) {</span>
+<span class="nc" id="L286">                return valor;</span>
             }
-<span class="nc" id="L274">            saida.println(&quot;Valor inválido. Digite um número inteiro.&quot;);</span>
-<span class="nc" id="L275">        }</span>
+<span class="nc" id="L288">            saida.println(&quot;Valor inválido. Digite um número inteiro.&quot;);</span>
+<span class="nc" id="L289">        }</span>
     }
 
     private double lerDecimalOpcional(String rotulo, double atual) {
         while (true) {
-<span class="fc" id="L280">            String texto = lerLinha(rotulo + &quot; [&quot; + String.format(PT_BR, &quot;%.2f&quot;, atual) + &quot;]: &quot;);</span>
-<span class="fc bfc" id="L281" title="All 2 branches covered.">            if (texto.isEmpty()) {</span>
-<span class="fc" id="L282">                return atual;</span>
+<span class="fc" id="L294">            String texto = lerLinha(rotulo + &quot; [&quot; + String.format(PT_BR, &quot;%.2f&quot;, atual) + &quot;]: &quot;);</span>
+<span class="fc bfc" id="L295" title="All 2 branches covered.">            if (texto.isEmpty()) {</span>
+<span class="fc" id="L296">                return atual;</span>
             }
-<span class="fc" id="L284">            Double valor = converterDecimal(texto);</span>
-<span class="pc bpc" id="L285" title="1 of 2 branches missed.">            if (valor != null) {</span>
-<span class="fc" id="L286">                return valor;</span>
+<span class="fc" id="L298">            Double valor = converterDecimal(texto);</span>
+<span class="pc bpc" id="L299" title="1 of 2 branches missed.">            if (valor != null) {</span>
+<span class="fc" id="L300">                return valor;</span>
             }
-<span class="nc" id="L288">            saida.println(&quot;Valor inválido. Digite um número (ex.: 2500,50).&quot;);</span>
-<span class="nc" id="L289">        }</span>
+<span class="nc" id="L302">            saida.println(&quot;Valor inválido. Digite um número (ex.: 2500,50).&quot;);</span>
+<span class="nc" id="L303">        }</span>
     }
 
     private Integer converterInteiro(String texto) {
-<span class="fc bfc" id="L293" title="All 2 branches covered.">        if (!texto.matches(&quot;-?\\d+&quot;)) {</span>
-<span class="fc" id="L294">            return null;</span>
+<span class="fc bfc" id="L307" title="All 2 branches covered.">        if (!texto.matches(&quot;-?\\d+&quot;)) {</span>
+<span class="fc" id="L308">            return null;</span>
         }
         try {
-<span class="fc" id="L297">            return Integer.parseInt(texto);</span>
-<span class="nc" id="L298">        } catch (NumberFormatException e) {</span>
-<span class="nc" id="L299">            return null;</span>
+<span class="fc" id="L311">            return Integer.parseInt(texto);</span>
+<span class="nc" id="L312">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L313">            return null;</span>
         }
     }
 
     /** Aceita vírgula ou ponto como separador decimal, sem separador de milhar. */
     private Double converterDecimal(String texto) {
-<span class="fc bfc" id="L305" title="All 2 branches covered.">        if (!texto.matches(&quot;-?\\d+([.,]\\d+)?&quot;)) {</span>
-<span class="fc" id="L306">            return null;</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">        if (!texto.matches(&quot;-?\\d+([.,]\\d+)?&quot;)) {</span>
+<span class="fc" id="L320">            return null;</span>
         }
-<span class="fc" id="L308">        return Double.parseDouble(texto.replace(',', '.'));</span>
+<span class="fc" id="L322">        return Double.parseDouble(texto.replace(',', '.'));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

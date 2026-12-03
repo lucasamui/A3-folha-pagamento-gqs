@@ -3,7 +3,7 @@
 [![CI](https://github.com/lucasamui/A3-folha-pagamento-gqs/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasamui/A3-folha-pagamento-gqs/actions/workflows/ci.yml)
 ![Java 17](https://img.shields.io/badge/Java-17-blue)
 ![Testes](https://img.shields.io/badge/testes-110%20passando-brightgreen)
-![Cobertura](https://img.shields.io/badge/cobertura-87%2C22%25-brightgreen)
+![Cobertura](https://img.shields.io/badge/cobertura-92%2C16%25-brightgreen)
 
 Sistema de folha de pagamento em Java, feito com foco em Garantia da Qualidade de Software: requisitos rastreados, testes automatizados em três níveis, cobertura medida com JaCoCo e integração contínua no GitHub Actions.
 
@@ -24,8 +24,8 @@ Depois do cálculo, o sistema gera a folha de pagamento com o valor de cada cola
 | Indicador | Resultado |
 |---|---|
 | Testes automatizados | 110 (57 unitários, 29 de integração e 24 de sistema), todos passando |
-| Cobertura de linhas | 87,22% (meta: 80%) |
-| Cobertura de ramos | 89,26% |
+| Cobertura de linhas | 92,16% (meta: 80%) |
+| Cobertura de ramos | 90,40% |
 | Casos de teste executados | 32 de 32 aprovados |
 | Defeitos | 6 encontrados na revisão, 6 corrigidos (densidade de 7,5 defeitos/KLOC) |
 | Nota da A3 | 37 de 40 (9,25) |

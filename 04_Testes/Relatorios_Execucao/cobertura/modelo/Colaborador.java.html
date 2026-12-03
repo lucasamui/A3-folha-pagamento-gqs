@@ -13,6 +13,10 @@ public abstract class Colaborador {
     /** Nome do tipo Produção, como aparece nas telas e relatórios. */
     public static final String TIPO_PRODUCAO = &quot;Produção&quot;;
 
+    /** Mensagem para valores tão altos que o salário final não pode ser calculado. */
+    protected static final String MENSAGEM_VALOR_ALTO =
+            &quot;Valores muito altos: o salário final passa do limite que o sistema consegue calcular.&quot;;
+
     private final int matricula;
     private final String nome;
     private double salarioBase;
@@ -24,23 +28,23 @@ public abstract class Colaborador {
      * @param salarioBase salário base, não negativo
      * @throws IllegalArgumentException se algum dado for inválido
      */
-<span class="fc" id="L27">    public Colaborador(int matricula, String nome, double salarioBase) {</span>
+<span class="fc" id="L31">    public Colaborador(int matricula, String nome, double salarioBase) {</span>
 
-<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (matricula &lt;= 0) {</span>
-<span class="fc" id="L30">            throw new IllegalArgumentException(</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (matricula &lt;= 0) {</span>
+<span class="fc" id="L34">            throw new IllegalArgumentException(</span>
                     &quot;Matrícula inválida: deve ser um número inteiro maior que zero.&quot;);
         }
 
-<span class="fc bfc" id="L34" title="All 4 branches covered.">        if (nome == null || nome.trim().isEmpty()) {</span>
-<span class="fc" id="L35">            throw new IllegalArgumentException(</span>
+<span class="fc bfc" id="L38" title="All 4 branches covered.">        if (nome == null || nome.trim().isEmpty()) {</span>
+<span class="fc" id="L39">            throw new IllegalArgumentException(</span>
                     &quot;Nome é obrigatório.&quot;);
         }
 
-<span class="fc" id="L39">        this.matricula = matricula;</span>
-<span class="fc" id="L40">        this.nome = nome.trim();</span>
-<span class="fc" id="L41">        this.salarioBase = validarNaoNegativo(</span>
+<span class="fc" id="L43">        this.matricula = matricula;</span>
+<span class="fc" id="L44">        this.nome = nome.trim();</span>
+<span class="fc" id="L45">        this.salarioBase = validarNaoNegativo(</span>
                 salarioBase, &quot;Salário base não pode ser negativo.&quot;);
-<span class="fc" id="L43">    }</span>
+<span class="fc" id="L47">    }</span>
 
     /**
      * Calcula o salário final de acordo com o tipo do colaborador.
@@ -56,7 +60,7 @@ public abstract class Colaborador {
 
     /** Valor que o colaborador recebe além do salário base (comissão ou produtividade). */
     public double getAdicional() {
-<span class="fc" id="L59">        return calcularSalario() - salarioBase;</span>
+<span class="fc" id="L63">        return calcularSalario() - salarioBase;</span>
     }
 
     /**
@@ -64,7 +68,7 @@ public abstract class Colaborador {
      * @return matrícula
      */
     public int getMatricula() {
-<span class="fc" id="L67">        return matricula;</span>
+<span class="fc" id="L71">        return matricula;</span>
     }
 
     /**
@@ -72,7 +76,7 @@ public abstract class Colaborador {
      * @return nome sem espaços nas pontas
      */
     public String getNome() {
-<span class="fc" id="L75">        return nome;</span>
+<span class="fc" id="L79">        return nome;</span>
     }
 
     /**
@@ -80,7 +84,7 @@ public abstract class Colaborador {
      * @return salário base
      */
     public double getSalarioBase() {
-<span class="fc" id="L83">        return salarioBase;</span>
+<span class="fc" id="L87">        return salarioBase;</span>
     }
 
     /**
@@ -89,16 +93,34 @@ public abstract class Colaborador {
      * @throws IllegalArgumentException se o valor for inválido
      */
     public void setSalarioBase(double salarioBase) {
-<span class="fc" id="L92">        this.salarioBase = validarNaoNegativo(</span>
+<span class="fc" id="L96">        double anterior = this.salarioBase;</span>
+<span class="fc" id="L97">        this.salarioBase = validarNaoNegativo(</span>
                 salarioBase, &quot;Salário base não pode ser negativo.&quot;);
-<span class="fc" id="L94">    }</span>
+        try {
+<span class="fc" id="L100">            validarSalarioFinal();</span>
+<span class="fc" id="L101">        } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L102">            this.salarioBase = anterior;</span>
+<span class="fc" id="L103">            throw e;</span>
+<span class="fc" id="L104">        }</span>
+<span class="fc" id="L105">    }</span>
+
+    /**
+     * Confere se o salário final cabe no cálculo. Valores muito altos (ex.: comissão de 1e300%)
+     * dariam um resultado infinito; nesse caso o valor é recusado.
+     * @throws IllegalArgumentException se o salário final passar do limite
+     */
+    protected void validarSalarioFinal() {
+<span class="fc bfc" id="L113" title="All 2 branches covered.">        if (Double.isInfinite(calcularSalario())) {</span>
+<span class="fc" id="L114">            throw new IllegalArgumentException(MENSAGEM_VALOR_ALTO);</span>
+        }
+<span class="fc" id="L116">    }</span>
 
     /** Rejeita valores negativos, NaN e infinitos. */
     protected static double validarNaoNegativo(double valor, String mensagem) {
-<span class="pc bpc" id="L98" title="1 of 6 branches missed.">        if (Double.isNaN(valor) || Double.isInfinite(valor) || valor &lt; 0) {</span>
-<span class="fc" id="L99">            throw new IllegalArgumentException(mensagem);</span>
+<span class="pc bpc" id="L120" title="1 of 6 branches missed.">        if (Double.isNaN(valor) || Double.isInfinite(valor) || valor &lt; 0) {</span>
+<span class="fc" id="L121">            throw new IllegalArgumentException(mensagem);</span>
         }
-<span class="fc" id="L101">        return valor;</span>
+<span class="fc" id="L123">        return valor;</span>
     }
 
     /**
@@ -107,17 +129,17 @@ public abstract class Colaborador {
      */
     @Override
     public String toString() {
-<span class="fc" id="L110">        return &quot;Matrícula: &quot; + matricula</span>
+<span class="fc" id="L132">        return &quot;Matrícula: &quot; + matricula</span>
                 + &quot; | Nome: &quot; + nome
-<span class="fc" id="L112">                + &quot; | Tipo: &quot; + getTipo()</span>
-<span class="fc" id="L113">                + &quot; | Salário Base: &quot; + Moeda.formatar(salarioBase)</span>
-<span class="fc" id="L114">                + getDetalhes()</span>
-<span class="fc" id="L115">                + &quot; | Salário Final: &quot; + Moeda.formatar(calcularSalario());</span>
+<span class="fc" id="L134">                + &quot; | Tipo: &quot; + getTipo()</span>
+<span class="fc" id="L135">                + &quot; | Salário Base: &quot; + Moeda.formatar(salarioBase)</span>
+<span class="fc" id="L136">                + getDetalhes()</span>
+<span class="fc" id="L137">                + &quot; | Salário Final: &quot; + Moeda.formatar(calcularSalario());</span>
     }
 
     /** Dados específicos do tipo, já com o separador &quot; | &quot; na frente (vazio para o tipo Padrão). */
     protected String getDetalhes() {
-<span class="fc" id="L120">        return &quot;&quot;;</span>
+<span class="fc" id="L142">        return &quot;&quot;;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

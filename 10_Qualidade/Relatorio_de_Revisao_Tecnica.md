@@ -11,7 +11,7 @@
 
 | Nº | Item | Situação | Observação |
 |---|---|---|---|
-| 1 | O código compila e todos os testes passam. | Atendido | No GitHub Actions os 95 testes passaram, com 86,7% de cobertura. Relatórios em `04_Testes/Relatorios_Execucao`. Depois das correções de 03/12/2026, os 110 testes passaram, com 87,2% de cobertura. |
+| 1 | O código compila e todos os testes passam. | Atendido | No GitHub Actions os 95 testes passaram, com 86,7% de cobertura. Relatórios em `04_Testes/Relatorios_Execucao`. Depois das correções de 03/12/2026, os 110 testes passaram, com 92,2% de cobertura. |
 | 2 | Segue o padrão de nomes e formatação da seção 2. | Atendido | Javadoc em todas as classes e métodos públicos, números fixos em constantes, atributos `private`, 4 espaços. |
 | 3 | Todas as entradas são validadas (RN002 a RN007, RN009, RN011 e RN012). | Atendido | Testes CT005 a CT012, CT030 e CT031. Desde 03/12/2026 a RN009 não limita mais o percentual (CT010 passou a aceitar 150%). |
 | 4 | O programa não trava quando recebe um valor inválido. | Atendido | CT013 e CT031 executados pelo menu, com prints em `04_Testes/Evidencias`. |

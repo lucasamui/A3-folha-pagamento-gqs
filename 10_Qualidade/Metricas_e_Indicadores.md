@@ -10,7 +10,7 @@
 
 | Métrica | Meta | Resultado | Situação |
 |---|---|---|---|
-| Cobertura de testes (linhas) | 80% | 87,2% (389 de 446 linhas) | Atingida |
+| Cobertura de testes (linhas) | 80% | 92,2% (447 de 485 linhas) | Atingida |
 | Defeitos críticos em aberto | 0 | 0 | Atingida |
 | Requisitos atendidos | 100% | 100%: 22 de 22 requisitos do cliente e 4 de 4 decisões da equipe (ver seção 7) | Atingida |
 
@@ -32,17 +32,17 @@ São 57 testes unitários, 29 de integração e 24 de sistema. Nenhum teste falh
 
 ## 3. Cobertura por pacote
 
-Medição do GitHub Actions em 03/12/2026, no pull request das correções (em 30/11/2026 eram 86,7% das linhas e 89,0% dos ramos).
+Medição do GitHub Actions em 03/12/2026, no pull request das correções (run #25; em 30/11/2026 eram 86,7% das linhas e 89,0% dos ramos). Os relatórios estão em `04_Testes/Relatorios_Execucao`.
 
 | Pacote | Linhas cobertas | Cobertura de linhas | Cobertura de ramos (if/else) |
 |---|---|---|---|
-| modelo | 66 de 66 | 100% | 92,9% |
-| servico | 79 de 79 | 100% | 100% |
+| modelo | 101 de 101 | 100% | 93,8% |
+| servico | 83 de 83 | 100% | 100% |
 | ui | 147 de 174 | 84,5% | 83,1% |
-| repositorio | 97 de 127 | 76,4% | 92,3% |
-| **Total** | **389 de 446** | **87,2%** | **89,3%** |
+| repositorio | 116 de 127 | 91,3% | 96,2% |
+| **Total** | **447 de 485** | **92,2%** | **90,4%** |
 
-As linhas que ficaram de fora são quase todas de tratamento de erro do banco (quando o arquivo do SQLite não abre, por exemplo) e a classe `Main`, que só cria o menu e chama `executar()`. As regras de negócio e os cálculos (`modelo` e `servico`) estão com 100% das linhas cobertas.
+Com os testes de falha do banco, o pacote `repositorio` passou de 76,4% para 91,3% das linhas. Das 38 linhas que ficaram de fora, 10 são da classe `Main`, que só abre o banco e chama o menu; 17 são do `Menu`, em caminhos de leitura de dados pouco usados; e 11 são do `repositorio`, em erros raros como falha ao fechar o banco ou ao ler o script de criação da tabela. As regras de negócio e os cálculos (`modelo` e `servico`) estão com 100% das linhas cobertas.
 
 ## 4. Casos de teste
 

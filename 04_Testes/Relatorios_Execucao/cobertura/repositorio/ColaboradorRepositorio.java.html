@@ -70,9 +70,9 @@ public class ColaboradorRepositorio implements AutoCloseable {
 
         try {
 <span class="fc" id="L72">            criarTabela(nova);</span>
-<span class="nc" id="L73">        } catch (SQLException e) {</span>
-<span class="nc" id="L74">            fecharSemErro(nova);</span>
-<span class="nc" id="L75">            throw new RepositorioException(&quot;Não foi possível criar a tabela de colaboradores.&quot;, e);</span>
+<span class="fc" id="L73">        } catch (SQLException e) {</span>
+<span class="fc" id="L74">            fecharSemErro(nova);</span>
+<span class="fc" id="L75">            throw new RepositorioException(&quot;Não foi possível criar a tabela de colaboradores.&quot;, e);</span>
 <span class="nc" id="L76">        } catch (RuntimeException e) {</span>
 <span class="nc" id="L77">            fecharSemErro(nova);</span>
 <span class="nc" id="L78">            throw e;</span>
@@ -101,11 +101,11 @@ public class ColaboradorRepositorio implements AutoCloseable {
 
     private static void fecharSemErro(Connection conexao) {
         try {
-<span class="nc" id="L104">            conexao.close();</span>
+<span class="fc" id="L104">            conexao.close();</span>
 <span class="nc" id="L105">        } catch (SQLException e) {</span>
             // a falha original é a que importa; nada a fazer aqui
-<span class="nc" id="L107">        }</span>
-<span class="nc" id="L108">    }</span>
+<span class="fc" id="L107">        }</span>
+<span class="fc" id="L108">    }</span>
 
     /**
      * Grava um colaborador novo.
@@ -123,8 +123,8 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L123">            ps.setInt(1, colaborador.getMatricula());</span>
 <span class="fc" id="L124">            preencherDados(ps, colaborador, codigo, 2);</span>
 <span class="fc" id="L125">            ps.executeUpdate();</span>
-<span class="nc" id="L126">        } catch (SQLException e) {</span>
-<span class="nc" id="L127">            throw new RepositorioException(&quot;Erro ao salvar colaborador.&quot;, e);</span>
+<span class="fc" id="L126">        } catch (SQLException e) {</span>
+<span class="fc" id="L127">            throw new RepositorioException(&quot;Erro ao salvar colaborador.&quot;, e);</span>
 <span class="fc" id="L128">        }</span>
 <span class="fc" id="L129">    }</span>
 
@@ -142,8 +142,8 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L142">                throw new IllegalArgumentException(</span>
 <span class="fc" id="L143">                        &quot;Colaborador não encontrado: matrícula &quot; + colaborador.getMatricula() + &quot;.&quot;);</span>
             }
-<span class="nc" id="L145">        } catch (SQLException e) {</span>
-<span class="nc" id="L146">            throw new RepositorioException(&quot;Erro ao alterar colaborador.&quot;, e);</span>
+<span class="fc" id="L145">        } catch (SQLException e) {</span>
+<span class="fc" id="L146">            throw new RepositorioException(&quot;Erro ao alterar colaborador.&quot;, e);</span>
 <span class="fc" id="L147">        }</span>
 <span class="fc" id="L148">    }</span>
 
@@ -159,8 +159,8 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L159">                throw new IllegalArgumentException(</span>
                         &quot;Colaborador não encontrado: matrícula &quot; + matricula + &quot;.&quot;);
             }
-<span class="nc" id="L162">        } catch (SQLException e) {</span>
-<span class="nc" id="L163">            throw new RepositorioException(&quot;Erro ao excluir colaborador.&quot;, e);</span>
+<span class="fc" id="L162">        } catch (SQLException e) {</span>
+<span class="fc" id="L163">            throw new RepositorioException(&quot;Erro ao excluir colaborador.&quot;, e);</span>
 <span class="fc" id="L164">        }</span>
 <span class="fc" id="L165">    }</span>
 
@@ -175,8 +175,8 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L175">            try (ResultSet rs = ps.executeQuery()) {</span>
 <span class="fc bfc" id="L176" title="All 2 branches covered.">                return rs.next() ? mapear(rs) : null;</span>
             }
-<span class="nc" id="L178">        } catch (SQLException e) {</span>
-<span class="nc" id="L179">            throw new RepositorioException(&quot;Erro ao buscar colaborador.&quot;, e);</span>
+<span class="fc" id="L178">        } catch (SQLException e) {</span>
+<span class="fc" id="L179">            throw new RepositorioException(&quot;Erro ao buscar colaborador.&quot;, e);</span>
         }
     }
 
@@ -192,8 +192,8 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L192">                lista.add(mapear(rs));</span>
             }
 <span class="fc" id="L194">            return lista;</span>
-<span class="nc" id="L195">        } catch (SQLException e) {</span>
-<span class="nc" id="L196">            throw new RepositorioException(&quot;Erro ao listar colaboradores.&quot;, e);</span>
+<span class="fc" id="L195">        } catch (SQLException e) {</span>
+<span class="fc" id="L196">            throw new RepositorioException(&quot;Erro ao listar colaboradores.&quot;, e);</span>
         }
     }
 
@@ -208,8 +208,8 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L208">            try (ResultSet rs = ps.executeQuery()) {</span>
 <span class="fc" id="L209">                return rs.next();</span>
             }
-<span class="nc" id="L211">        } catch (SQLException e) {</span>
-<span class="nc" id="L212">            throw new RepositorioException(&quot;Erro ao consultar a matrícula.&quot;, e);</span>
+<span class="fc" id="L211">        } catch (SQLException e) {</span>
+<span class="fc" id="L212">            throw new RepositorioException(&quot;Erro ao consultar a matrícula.&quot;, e);</span>
         }
     }
 
@@ -270,7 +270,7 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L270">        double base = rs.getDouble(&quot;salario_base&quot;);</span>
 <span class="fc" id="L271">        String codigo = rs.getString(&quot;tipo&quot;);</span>
 
-<span class="pc bpc" id="L273" title="1 of 4 branches missed.">        switch (codigo) {</span>
+<span class="fc bfc" id="L273" title="All 4 branches covered.">        switch (codigo) {</span>
             case CODIGO_PADRAO:
 <span class="fc" id="L275">                return new ColaboradorPadrao(matricula, nome, base);</span>
             case CODIGO_COMISSIONADO:
@@ -282,7 +282,7 @@ public class ColaboradorRepositorio implements AutoCloseable {
 <span class="fc" id="L282">                        rs.getInt(&quot;quantidade_produzida&quot;),</span>
 <span class="fc" id="L283">                        rs.getDouble(&quot;valor_por_unidade&quot;));</span>
             default:
-<span class="nc" id="L285">                throw new SQLException(&quot;Tipo de colaborador desconhecido no banco: &quot; + codigo);</span>
+<span class="fc" id="L285">                throw new SQLException(&quot;Tipo de colaborador desconhecido no banco: &quot; + codigo);</span>
         }
     }
 }

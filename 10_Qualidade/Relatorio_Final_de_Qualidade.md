@@ -11,7 +11,7 @@
 
 | Indicador | Resultado |
 |---|---|
-| Cobertura | 87,2% das linhas e 89,3% dos ramos (meta do PGQ: 80%) |
+| Cobertura | 92,2% das linhas e 90,4% dos ramos (meta do PGQ: 80%) |
 | Defeitos | 6 encontrados, 6 corrigidos, nenhum em aberto e nenhum crítico |
 | Casos Aprovados | 32 de 32 (100%) |
 | Testes automatizados | 110 de 110 aprovados |
@@ -81,7 +81,7 @@ Os detalhes de cada caso (cenário, resultado esperado, resultado obtido e evid�
 
 ## 5. Métricas
 
-Ver `10_Qualidade/Metricas_e_Indicadores.md`. Em resumo, a cobertura ficou em 87,2% das linhas e 89,3% dos ramos, e a densidade de defeitos em 7,5 defeitos/KLOC. As classes de regra de negócio e de cálculo (`modelo` e `servico`) ficaram com 100% das linhas cobertas.
+Ver `10_Qualidade/Metricas_e_Indicadores.md`. Em resumo, a cobertura ficou em 92,2% das linhas e 90,4% dos ramos, e a densidade de defeitos em 7,5 defeitos/KLOC. As classes de regra de negócio e de cálculo (`modelo` e `servico`) ficaram com 100% das linhas cobertas.
 
 ## 6. Evidências
 
