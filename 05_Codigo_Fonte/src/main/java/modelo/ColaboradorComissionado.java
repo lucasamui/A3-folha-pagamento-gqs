@@ -5,8 +5,8 @@ package modelo;
  */
 public class ColaboradorComissionado extends Colaborador {
 
-    /** Maior percentual de comissão aceito (RN009). */
-    public static final double PERCENTUAL_MAXIMO = 100;
+    /** Divisor do percentual: 5 representa 5% (RN005). */
+    private static final double CEM = 100;
 
     private double valorVendas;
     private double percentualComissao;
@@ -17,7 +17,7 @@ public class ColaboradorComissionado extends Colaborador {
      * @param nome nome
      * @param salarioBase salário base
      * @param valorVendas valor das vendas, não negativo
-     * @param percentualComissao percentual de 0 a 100 (5 representa 5%)
+     * @param percentualComissao percentual não negativo (5 representa 5%)
      */
     public ColaboradorComissionado(
             int matricula,
@@ -39,7 +39,7 @@ public class ColaboradorComissionado extends Colaborador {
      */
     @Override
     public double calcularSalario() {
-        double comissao = valorVendas * (percentualComissao / PERCENTUAL_MAXIMO);
+        double comissao = valorVendas * (percentualComissao / CEM);
         return getSalarioBase() + comissao;
     }
 
@@ -62,7 +62,7 @@ public class ColaboradorComissionado extends Colaborador {
 
     /**
      * Retorna o percentual de comissão.
-     * @return percentual de 0 a 100
+     * @return percentual (5 representa 5%)
      */
     public double getPercentualComissao() {
         return percentualComissao;
@@ -70,21 +70,16 @@ public class ColaboradorComissionado extends Colaborador {
 
     /**
      * Altera o percentual de comissão.
-     * @param percentualComissao novo percentual de 0 a 100
+     * @param percentualComissao novo percentual, não negativo
      */
     public void setPercentualComissao(double percentualComissao) {
         this.percentualComissao = validarPercentual(percentualComissao);
     }
 
-    /** RN005 e RN009: percentual informado de 0 a 100 (5 representa 5%). */
+    /** RN005 e RN009: percentual não negativo, sem limite máximo (5 representa 5%). */
     private static double validarPercentual(double percentual) {
-        validarNaoNegativo(percentual, "Percentual de comissão inválido: não pode ser negativo.");
-        if (percentual > PERCENTUAL_MAXIMO) {
-            throw new IllegalArgumentException(
-                    "Percentual de comissão inválido: não pode ser maior que "
-                    + (int) PERCENTUAL_MAXIMO + ".");
-        }
-        return percentual;
+        return validarNaoNegativo(
+                percentual, "Percentual de comissão inválido: não pode ser negativo.");
     }
 
     @Override

@@ -75,6 +75,19 @@ class FolhaPagamentoIntegracaoTest {
     }
 
     @Test
+    void comissaoAcimaDe100EntraNaFolha() {
+        try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
+            repo.salvar(new ColaboradorComissionado(1, "Ana Lima", 1000, 2000, 150));
+            FolhaPagamento folha = new FolhaPagamento(repo);
+
+            assertEquals(4000, folha.calcularTotal(), DELTA);
+            String texto = folha.formatarFolha();
+            assertTrue(texto.contains("R$ 3.000,00"));
+            assertTrue(texto.contains("TOTAL GERAL: R$ 4.000,00"));
+        }
+    }
+
+    @Test
     void folhaIndividualBuscaOColaboradorPelaMatricula() {
         try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
             salvarMassaPadrao(repo);

@@ -95,11 +95,28 @@ class MenuTest {
     }
 
     @Test
-    void percentualAcimaDe100ERecusado() {
+    void percentualAcimaDe100EAceitoNoCadastro() {
         try (ColaboradorRepositorio repo = abrir()) {
-            String saida = executar(repo, "1", "2", "2", "Maria", "2500", "10000", "150", "0");
-            assertTrue(saida.contains("maior que 100"));
-            assertTrue(repo.listarTodos().isEmpty());
+            String saida = executar(repo, "1", "2", "2", "Maria", "1000", "2000", "150", "0");
+            assertTrue(saida.contains("Colaborador cadastrado com sucesso."));
+            assertEquals(4000, repo.buscarPorMatricula(2).calcularSalario(), DELTA);
+        }
+    }
+
+    @Test
+    void folhaIndividualMostraUmColaboradorOuAvisa() {
+        try (ColaboradorRepositorio repo = abrir()) {
+            repo.salvar(new ColaboradorPadrao(1, "João Silva", 2000));
+            String saida = executar(repo,
+                    "7", "1",     // existente
+                    "7", "99",    // inexistente
+                    "7", "abc",   // inválida
+                    "0");
+            assertTrue(saida.contains("7 - Emitir folha individual"));
+            assertTrue(saida.contains("Nome: João Silva"));
+            assertTrue(saida.contains("Salário final: R$ 2.000,00"));
+            assertTrue(saida.contains("Nenhum colaborador cadastrado com a matrícula 99."));
+            assertTrue(saida.contains("Matrícula inválida."));
         }
     }
 

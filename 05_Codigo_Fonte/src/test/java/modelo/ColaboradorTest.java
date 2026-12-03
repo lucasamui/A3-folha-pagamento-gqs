@@ -174,24 +174,25 @@ class ColaboradorTest {
         assertThrows(IllegalArgumentException.class, () -> cp.setValorPorUnidade(-1));
     }
 
-    // ---------- RN009: percentual de 0 a 100 ----------
+    // ---------- RN009: percentual não negativo, sem teto ----------
 
     @Test
-    void percentualAcimaDe100ERejeitado() {
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
-                () -> new ColaboradorComissionado(1, "Ana", 1000, 100, 150));
-        assertTrue(e.getMessage().contains("maior que 100"));
+    void percentualAcimaDe100EAceito() {
+        // regressão: base 1.000, vendas 2.000, comissão 150% -> adicional 3.000, final 4.000
+        ColaboradorComissionado c = new ColaboradorComissionado(1, "Ana", 1000, 2000, 150);
+        assertEquals(3000, c.getAdicional(), DELTA);
+        assertEquals(4000, c.calcularSalario(), DELTA);
     }
 
     @Test
-    void setPercentualAcimaDe100ERejeitadoEMantemValorAnterior() {
+    void setPercentualAcimaDe100EAceito() {
         ColaboradorComissionado c = new ColaboradorComissionado(2, "Maria", 2500, 10000, 5);
-        assertThrows(IllegalArgumentException.class, () -> c.setPercentualComissao(100.01));
-        assertEquals(5, c.getPercentualComissao(), DELTA);
+        c.setPercentualComissao(100.01);
+        assertEquals(100.01, c.getPercentualComissao(), DELTA);
     }
 
     @Test
-    void percentualNosLimitesZeroECemEAceito() {
+    void percentualZeroECemSaoAceitos() {
         assertEquals(1000, new ColaboradorComissionado(1, "Ana", 1000, 500, 0).calcularSalario(), DELTA);
         assertEquals(1500, new ColaboradorComissionado(2, "Bia", 1000, 500, 100).calcularSalario(), DELTA);
     }
