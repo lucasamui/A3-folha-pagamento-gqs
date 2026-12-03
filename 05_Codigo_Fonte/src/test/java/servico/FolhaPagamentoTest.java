@@ -108,6 +108,19 @@ class FolhaPagamentoTest {
     }
 
     @Test
+    void folhaIndividualMostraOsDadosDoColaborador() {
+        String texto = FolhaPagamento.formatarFolhaIndividual(
+                new ColaboradorComissionado(2, "Maria Santos", 2500, 10000, 5));
+        assertTrue(texto.contains("FOLHA INDIVIDUAL"));
+        assertTrue(texto.contains("Matrícula: 2"));
+        assertTrue(texto.contains("Nome: Maria Santos"));
+        assertTrue(texto.contains("Tipo: Comissionado"));
+        assertTrue(texto.contains("Salário base: R$ 2.500,00"));
+        assertTrue(texto.contains("Adicionais: R$ 500,00"));
+        assertTrue(texto.contains("Salário final: R$ 3.000,00"));
+    }
+
+    @Test
     void repositorioNuloERejeitado() {
         assertThrows(IllegalArgumentException.class, () -> new FolhaPagamento(null));
     }

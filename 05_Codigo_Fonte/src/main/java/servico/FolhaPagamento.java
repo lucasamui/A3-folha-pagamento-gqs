@@ -77,6 +77,21 @@ public class FolhaPagamento {
     }
 
     /**
+     * Monta a folha de um único colaborador, buscado pela matrícula.
+     * @param matricula matrícula do colaborador
+     * @return texto pronto para exibir, ou aviso se a matrícula não estiver cadastrada
+     */
+    public String formatarFolhaIndividual(int matricula) {
+        Colaborador colaborador = repositorio.buscarPorMatricula(matricula);
+        if (colaborador == null) {
+            return "===== FOLHA INDIVIDUAL =====" + System.lineSeparator()
+                    + "Nenhum colaborador cadastrado com a matrícula " + matricula + "."
+                    + System.lineSeparator();
+        }
+        return formatarFolhaIndividual(colaborador);
+    }
+
+    /**
      * Monta o texto do resumo com os colaboradores cadastrados.
      * @return texto pronto para exibir
      */
@@ -159,6 +174,22 @@ public class FolhaPagamento {
         sb.append("TOTAL GERAL: ").append(Moeda.formatar(calcularTotal(colaboradores)))
                 .append(System.lineSeparator());
         return sb.toString();
+    }
+
+    /**
+     * Monta a folha de um colaborador: matrícula, nome, tipo, salário base, adicionais e salário final.
+     * @param colaborador colaborador
+     * @return texto pronto para exibir
+     */
+    public static String formatarFolhaIndividual(Colaborador colaborador) {
+        String fim = System.lineSeparator();
+        return "===== FOLHA INDIVIDUAL =====" + fim
+                + "Matrícula: " + colaborador.getMatricula() + fim
+                + "Nome: " + colaborador.getNome() + fim
+                + "Tipo: " + colaborador.getTipo() + fim
+                + "Salário base: " + Moeda.formatar(colaborador.getSalarioBase()) + fim
+                + "Adicionais: " + Moeda.formatar(colaborador.getAdicional()) + fim
+                + "Salário final: " + Moeda.formatar(colaborador.calcularSalario()) + fim;
     }
 
     /**

@@ -1,6 +1,7 @@
 package servico;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Path;
@@ -70,6 +71,31 @@ class FolhaPagamentoIntegracaoTest {
         }
         try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
             assertEquals(7675, new FolhaPagamento(repo).calcularTotal(), DELTA);
+        }
+    }
+
+    @Test
+    void folhaIndividualBuscaOColaboradorPelaMatricula() {
+        try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
+            salvarMassaPadrao(repo);
+            String texto = new FolhaPagamento(repo).formatarFolhaIndividual(3);
+
+            assertTrue(texto.contains("Matrícula: 3"));
+            assertTrue(texto.contains("Nome: Pedro Souza"));
+            assertTrue(texto.contains("Tipo: Produção"));
+            assertTrue(texto.contains("Salário base: R$ 2.000,00"));
+            assertTrue(texto.contains("Adicionais: R$ 675,00"));
+            assertTrue(texto.contains("Salário final: R$ 2.675,00"));
+            assertFalse(texto.contains("Maria Santos"));
+        }
+    }
+
+    @Test
+    void folhaIndividualAvisaMatriculaInexistente() {
+        try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
+            salvarMassaPadrao(repo);
+            String texto = new FolhaPagamento(repo).formatarFolhaIndividual(99);
+            assertTrue(texto.contains("Nenhum colaborador cadastrado com a matrícula 99."));
         }
     }
 
