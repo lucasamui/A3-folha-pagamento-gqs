@@ -31,6 +31,7 @@ public class ColaboradorComissionado extends Colaborador {
         this.valorVendas = validarNaoNegativo(
                 valorVendas, "Valor das vendas não pode ser negativo.");
         this.percentualComissao = validarPercentual(percentualComissao);
+        validarSalarioFinal();
     }
 
     /**
@@ -56,8 +57,15 @@ public class ColaboradorComissionado extends Colaborador {
      * @param valorVendas novo valor, não negativo
      */
     public void setValorVendas(double valorVendas) {
+        double anterior = this.valorVendas;
         this.valorVendas = validarNaoNegativo(
                 valorVendas, "Valor das vendas não pode ser negativo.");
+        try {
+            validarSalarioFinal();
+        } catch (IllegalArgumentException e) {
+            this.valorVendas = anterior;
+            throw e;
+        }
     }
 
     /**
@@ -73,7 +81,14 @@ public class ColaboradorComissionado extends Colaborador {
      * @param percentualComissao novo percentual, não negativo
      */
     public void setPercentualComissao(double percentualComissao) {
+        double anterior = this.percentualComissao;
         this.percentualComissao = validarPercentual(percentualComissao);
+        try {
+            validarSalarioFinal();
+        } catch (IllegalArgumentException e) {
+            this.percentualComissao = anterior;
+            throw e;
+        }
     }
 
     /** RN005 e RN009: percentual não negativo, sem limite máximo (5 representa 5%). */

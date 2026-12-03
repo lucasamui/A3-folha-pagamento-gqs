@@ -11,7 +11,7 @@
 
 | Nº | Item | Situação | Observação |
 |---|---|---|---|
-| 1 | O código compila e todos os testes passam. | Atendido | No GitHub Actions os 95 testes passaram, com 86,7% de cobertura. Relatórios em `04_Testes/Relatorios_Execucao`. Depois das correções de 03/12/2026, os 102 testes passaram, com 87,2% de cobertura. |
+| 1 | O código compila e todos os testes passam. | Atendido | No GitHub Actions os 95 testes passaram, com 86,7% de cobertura. Relatórios em `04_Testes/Relatorios_Execucao`. Depois das correções de 03/12/2026, os 110 testes passaram, com 92,2% de cobertura. |
 | 2 | Segue o padrão de nomes e formatação da seção 2. | Atendido | Javadoc em todas as classes e métodos públicos, números fixos em constantes, atributos `private`, 4 espaços. |
 | 3 | Todas as entradas são validadas (RN002 a RN007, RN009, RN011 e RN012). | Atendido | Testes CT005 a CT012, CT030 e CT031. Desde 03/12/2026 a RN009 não limita mais o percentual (CT010 passou a aceitar 150%). |
 | 4 | O programa não trava quando recebe um valor inválido. | Atendido | CT013 e CT031 executados pelo menu, com prints em `04_Testes/Evidencias`. |
@@ -40,6 +40,7 @@
 | NC14 | Avaliação da A3 (30/11/2026) | O teto de 100% na comissão (RN009) não vem do cliente e impedia comissões maiores. | Restrição retirada em 03/12/2026; RN009, CT010 e BUG003 revisados e teste de regressão com 150% incluído. |
 | NC15 | Avaliação da A3 (30/11/2026) | O cliente pede folha individual e consolidada (escopo e critérios de aceitação do T1), mas só a consolidada existia. | Incluída a opção 7 (folha individual por matrícula) e o CT032. |
 | NC16 | Avaliação da A3 (30/11/2026) | As Métricas não mostravam a densidade de defeitos, e o "26 de 26 requisitos" misturava requisitos do cliente com decisões da equipe. | Densidade incluída nas Métricas (fórmula, tamanho, período e escopo) e matriz do Relatório Final separada por origem. |
+| NC17 | Avaliação da A3 (30/11/2026), recomendações | Sem proteção contra estouro numérico com valores muito altos, e sem testes de falha de acesso ao banco. | Valores que estourariam o cálculo agora são recusados (validação no modelo e no total da folha), e foram incluídos quatro testes de falha do banco. |
 
 ## 3. Correções realizadas
 

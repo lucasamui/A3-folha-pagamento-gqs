@@ -109,7 +109,7 @@ public class FolhaPagamento {
         for (Colaborador c : colaboradores) {
             total += c.calcularSalario();
         }
-        return total;
+        return conferirLimite(total);
     }
 
     /**
@@ -123,9 +123,19 @@ public class FolhaPagamento {
             totais.put(tipo, 0.0);
         }
         for (Colaborador c : colaboradores) {
-            totais.put(c.getTipo(), totais.getOrDefault(c.getTipo(), 0.0) + c.calcularSalario());
+            totais.put(c.getTipo(),
+                    conferirLimite(totais.getOrDefault(c.getTipo(), 0.0) + c.calcularSalario()));
         }
         return Collections.unmodifiableMap(totais);
+    }
+
+    /** Recusa totais que passam do limite do cálculo (resultado infinito). */
+    private static double conferirLimite(double total) {
+        if (Double.isInfinite(total)) {
+            throw new IllegalArgumentException(
+                    "O total da folha passa do limite que o sistema consegue calcular.");
+        }
+        return total;
     }
 
     /**

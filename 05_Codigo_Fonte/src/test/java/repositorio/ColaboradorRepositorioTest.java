@@ -6,7 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -191,5 +196,79 @@ class ColaboradorRepositorioTest {
     void caminhoInvalidoGeraRepositorioException() {
         String urlInvalida = "jdbc:sqlite:" + pasta.resolve("nao_existe").resolve("x.db");
         assertThrows(RepositorioException.class, () -> new ColaboradorRepositorio(urlInvalida));
+    }
+
+    // ---------- falhas de acesso ao banco ----------
+
+    /** Executa comandos direto no arquivo do banco, por fora do repositório. */
+    private void executarDireto(String... comandos) throws SQLException {
+        try (Connection c = DriverManager.getConnection(url());
+                Statement st = c.createStatement()) {
+            for (String sql : comandos) {
+                st.execute(sql);
+            }
+        }
+    }
+
+    @Test
+    void arquivoQueNaoEBancoGeraErroAoCriarATabela() throws Exception {
+        Files.writeString(pasta.resolve("folha_teste.db"),
+                "Este arquivo é um texto qualquer e não um banco de dados SQLite. ".repeat(10));
+        RepositorioException e = assertThrows(RepositorioException.class,
+                () -> new ColaboradorRepositorio(url()));
+        assertTrue(e.getMessage().contains("criar a tabela"));
+    }
+
+    @Test
+    void operacoesComBancoFechadoGeramRepositorioException() {
+        ColaboradorRepositorio repo = new ColaboradorRepositorio(url());
+        ColaboradorPadrao joao = new ColaboradorPadrao(1, "João Silva", 2000);
+        repo.close();
+
+        assertThrows(RepositorioException.class, () -> repo.salvar(joao));
+        assertThrows(RepositorioException.class, () -> repo.alterar(joao));
+        assertThrows(RepositorioException.class, () -> repo.excluir(1));
+        assertThrows(RepositorioException.class, () -> repo.buscarPorMatricula(1));
+        assertThrows(RepositorioException.class, () -> repo.listarTodos());
+        assertThrows(RepositorioException.class, () -> repo.existeMatricula(1));
+    }
+
+    @Test
+    void falhaAoGravarNoBancoViraRepositorioException() throws Exception {
+        try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
+            repo.salvar(new ColaboradorPadrao(1, "João Silva", 2000));
+            // simula um banco que recusa qualquer gravação
+            executarDireto(
+                    "CREATE TRIGGER bloqueia_insert BEFORE INSERT ON colaborador"
+                    + " BEGIN SELECT RAISE(ABORT, 'gravação bloqueada'); END",
+                    "CREATE TRIGGER bloqueia_update BEFORE UPDATE ON colaborador"
+                    + " BEGIN SELECT RAISE(ABORT, 'gravação bloqueada'); END",
+                    "CREATE TRIGGER bloqueia_delete BEFORE DELETE ON colaborador"
+                    + " BEGIN SELECT RAISE(ABORT, 'gravação bloqueada'); END");
+
+            RepositorioException e = assertThrows(RepositorioException.class,
+                    () -> repo.salvar(new ColaboradorPadrao(2, "Ana Lima", 3000)));
+            assertTrue(e.getMessage().contains("salvar"));
+            assertThrows(RepositorioException.class,
+                    () -> repo.alterar(new ColaboradorPadrao(1, "João Silva", 2200)));
+            assertThrows(RepositorioException.class, () -> repo.excluir(1));
+            assertEquals(2000, repo.buscarPorMatricula(1).getSalarioBase(), DELTA);
+        }
+    }
+
+    @Test
+    void tipoDesconhecidoNoBancoGeraRepositorioException() throws Exception {
+        // tabela criada antes, sem a restrição de tipo, com um registro de tipo que o sistema não conhece
+        executarDireto(
+                "CREATE TABLE colaborador (matricula INTEGER PRIMARY KEY, nome TEXT, tipo TEXT,"
+                + " salario_base REAL, valor_vendas REAL, percentual_comissao REAL,"
+                + " quantidade_produzida INTEGER, valor_por_unidade REAL)",
+                "INSERT INTO colaborador (matricula, nome, tipo, salario_base)"
+                + " VALUES (1, 'Carlos Dias', 'HORISTA', 1000)");
+
+        try (ColaboradorRepositorio repo = new ColaboradorRepositorio(url())) {
+            assertThrows(RepositorioException.class, () -> repo.listarTodos());
+            assertThrows(RepositorioException.class, () -> repo.buscarPorMatricula(1));
+        }
     }
 }

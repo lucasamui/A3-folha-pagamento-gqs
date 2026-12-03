@@ -28,7 +28,7 @@ Dica: o banco do sistema (`folha_pagamento.db`) mantém os dados entre as execu�
 
 Execução automática em 30/11/2026 pelo GitHub Actions: 95 testes JUnit rodados, nenhuma falha, cobertura de linhas de 86,7%. Os relatórios estão em `Relatorios_Execucao/`. Execução manual pelo menu em 30/11/2026, com o `.jar` gerado; os prints ficam em `Evidencias/`.
 
-Reexecução em 03/12/2026, depois das correções pedidas na avaliação da A3 (fim do teto de 100% na comissão e folha individual por matrícula): 102 testes JUnit, nenhuma falha, cobertura de linhas de 87,2% (GitHub Actions, no pull request). O CT010 mudou de resultado esperado e o CT032 foi incluído.
+Reexecução em 03/12/2026, depois das correções pedidas na avaliação da A3 (fim do teto de 100% na comissão, folha individual por matrícula, proteção contra estouro numérico e testes de falha do banco): 110 testes JUnit, nenhuma falha, cobertura de linhas de 92,2% (GitHub Actions, no pull request; relatórios atualizados em `Relatorios_Execucao/`). O CT010 mudou de resultado esperado e o CT032 foi incluído.
 
 | CT | Requisito | Nível | Cenário | Resultado esperado | Teste automatizado | Resultado obtido | Situação |
 |---|---|---|---|---|---|---|---|

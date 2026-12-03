@@ -28,6 +28,7 @@ public class ColaboradorProducao extends Colaborador {
         this.quantidadeProduzida = validarQuantidade(quantidadeProduzida);
         this.valorPorUnidade = validarNaoNegativo(
                 valorPorUnidade, "Valor por unidade não pode ser negativo.");
+        validarSalarioFinal();
     }
 
     /**
@@ -53,7 +54,14 @@ public class ColaboradorProducao extends Colaborador {
      * @param quantidadeProduzida nova quantidade, inteira e não negativa
      */
     public void setQuantidadeProduzida(int quantidadeProduzida) {
+        int anterior = this.quantidadeProduzida;
         this.quantidadeProduzida = validarQuantidade(quantidadeProduzida);
+        try {
+            validarSalarioFinal();
+        } catch (IllegalArgumentException e) {
+            this.quantidadeProduzida = anterior;
+            throw e;
+        }
     }
 
     /**
@@ -69,8 +77,15 @@ public class ColaboradorProducao extends Colaborador {
      * @param valorPorUnidade novo valor, não negativo
      */
     public void setValorPorUnidade(double valorPorUnidade) {
+        double anterior = this.valorPorUnidade;
         this.valorPorUnidade = validarNaoNegativo(
                 valorPorUnidade, "Valor por unidade não pode ser negativo.");
+        try {
+            validarSalarioFinal();
+        } catch (IllegalArgumentException e) {
+            this.valorPorUnidade = anterior;
+            throw e;
+        }
     }
 
     private static int validarQuantidade(int quantidade) {

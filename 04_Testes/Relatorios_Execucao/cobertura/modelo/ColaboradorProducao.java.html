@@ -28,7 +28,8 @@ public class ColaboradorProducao extends Colaborador {
 <span class="fc" id="L28">        this.quantidadeProduzida = validarQuantidade(quantidadeProduzida);</span>
 <span class="fc" id="L29">        this.valorPorUnidade = validarNaoNegativo(</span>
                 valorPorUnidade, &quot;Valor por unidade não pode ser negativo.&quot;);
-<span class="fc" id="L31">    }</span>
+<span class="fc" id="L31">        validarSalarioFinal();</span>
+<span class="fc" id="L32">    }</span>
 
     /**
      * Calcula base + quantidade x valor por unidade.
@@ -36,8 +37,8 @@ public class ColaboradorProducao extends Colaborador {
      */
     @Override
     public double calcularSalario() {
-<span class="fc" id="L39">        double produtividade = quantidadeProduzida * valorPorUnidade;</span>
-<span class="fc" id="L40">        return getSalarioBase() + produtividade;</span>
+<span class="fc" id="L40">        double produtividade = quantidadeProduzida * valorPorUnidade;</span>
+<span class="fc" id="L41">        return getSalarioBase() + produtividade;</span>
     }
 
     /**
@@ -45,7 +46,7 @@ public class ColaboradorProducao extends Colaborador {
      * @return quantidade
      */
     public int getQuantidadeProduzida() {
-<span class="fc" id="L48">        return quantidadeProduzida;</span>
+<span class="fc" id="L49">        return quantidadeProduzida;</span>
     }
 
     /**
@@ -53,15 +54,22 @@ public class ColaboradorProducao extends Colaborador {
      * @param quantidadeProduzida nova quantidade, inteira e não negativa
      */
     public void setQuantidadeProduzida(int quantidadeProduzida) {
-<span class="fc" id="L56">        this.quantidadeProduzida = validarQuantidade(quantidadeProduzida);</span>
-<span class="fc" id="L57">    }</span>
+<span class="fc" id="L57">        int anterior = this.quantidadeProduzida;</span>
+<span class="fc" id="L58">        this.quantidadeProduzida = validarQuantidade(quantidadeProduzida);</span>
+        try {
+<span class="fc" id="L60">            validarSalarioFinal();</span>
+<span class="fc" id="L61">        } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L62">            this.quantidadeProduzida = anterior;</span>
+<span class="fc" id="L63">            throw e;</span>
+<span class="fc" id="L64">        }</span>
+<span class="fc" id="L65">    }</span>
 
     /**
      * Retorna o valor pago por unidade.
      * @return valor por unidade
      */
     public double getValorPorUnidade() {
-<span class="fc" id="L64">        return valorPorUnidade;</span>
+<span class="fc" id="L72">        return valorPorUnidade;</span>
     }
 
     /**
@@ -69,22 +77,29 @@ public class ColaboradorProducao extends Colaborador {
      * @param valorPorUnidade novo valor, não negativo
      */
     public void setValorPorUnidade(double valorPorUnidade) {
-<span class="fc" id="L72">        this.valorPorUnidade = validarNaoNegativo(</span>
+<span class="fc" id="L80">        double anterior = this.valorPorUnidade;</span>
+<span class="fc" id="L81">        this.valorPorUnidade = validarNaoNegativo(</span>
                 valorPorUnidade, &quot;Valor por unidade não pode ser negativo.&quot;);
-<span class="fc" id="L74">    }</span>
+        try {
+<span class="fc" id="L84">            validarSalarioFinal();</span>
+<span class="fc" id="L85">        } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L86">            this.valorPorUnidade = anterior;</span>
+<span class="fc" id="L87">            throw e;</span>
+<span class="fc" id="L88">        }</span>
+<span class="fc" id="L89">    }</span>
 
     private static int validarQuantidade(int quantidade) {
-<span class="fc bfc" id="L77" title="All 2 branches covered.">        if (quantidade &lt; 0) {</span>
-<span class="fc" id="L78">            throw new IllegalArgumentException(</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (quantidade &lt; 0) {</span>
+<span class="fc" id="L93">            throw new IllegalArgumentException(</span>
                     &quot;Quantidade produzida não pode ser negativa.&quot;);
         }
-<span class="fc" id="L81">        return quantidade;</span>
+<span class="fc" id="L96">        return quantidade;</span>
     }
 
     @Override
     protected String getDetalhes() {
-<span class="fc" id="L86">        return &quot; | Quantidade: &quot; + quantidadeProduzida</span>
-<span class="fc" id="L87">                + &quot; | Valor por unidade: &quot; + Moeda.formatar(valorPorUnidade);</span>
+<span class="fc" id="L101">        return &quot; | Quantidade: &quot; + quantidadeProduzida</span>
+<span class="fc" id="L102">                + &quot; | Valor por unidade: &quot; + Moeda.formatar(valorPorUnidade);</span>
     }
 
     /**
@@ -93,7 +108,7 @@ public class ColaboradorProducao extends Colaborador {
      */
     @Override
     public String getTipo() {
-<span class="fc" id="L96">        return TIPO_PRODUCAO;</span>
+<span class="fc" id="L111">        return TIPO_PRODUCAO;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

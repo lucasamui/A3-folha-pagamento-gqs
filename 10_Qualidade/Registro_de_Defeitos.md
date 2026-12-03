@@ -31,7 +31,7 @@ O BUG003 continua no registro como histórico e continua contando nos indicadore
 
 A execução de 30/11/2026 (95 testes automatizados e 31 casos de teste, com os de nível Sistema também feitos à mão pelo menu) não encontrou nenhum defeito novo.
 
-A reexecução de 03/12/2026, depois das correções da avaliação (102 testes automatizados e 32 casos de teste), também não encontrou defeito novo. A falta da folha individual, apontada na avaliação, foi tratada como requisito do cliente que não tinha sido implementado (ver o Relatório Final de Qualidade) e entrou com o CT032.
+A reexecução de 03/12/2026, depois das correções da avaliação (110 testes automatizados e 32 casos de teste), também não encontrou defeito novo. A falta da folha individual, apontada na avaliação, foi tratada como requisito do cliente que não tinha sido implementado (ver o Relatório Final de Qualidade) e entrou com o CT032.
 
 ## Resumo (para o Relatório Final)
 
