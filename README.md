@@ -28,7 +28,6 @@ Depois do cálculo, o sistema gera a folha de pagamento com o valor de cada cola
 | Cobertura de ramos | 90,40% |
 | Casos de teste executados | 32 de 32 aprovados |
 | Defeitos | 6 encontrados na revisão, 6 corrigidos (densidade de 7,5 defeitos/KLOC) |
-| Nota da A3 | 37 de 40 (9,25) |
 
 ## Tecnologias
 
